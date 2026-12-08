@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Workbench Neo — 取扱説明</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1b2330; --muted:#5b6880;
+    --line:#e5e9f2; --accent:#2e9f6b; --accent-ink:#156a45;
+    --code-bg:#eef2f8; --code-ink:#2a3a52;
+    --warn-bg:#fff6e6; --warn-line:#f0a500; --warn-ink:#7a5600;
+    --good-bg:#eafaf1; --good-line:#2e9f6b; --good-ink:#15603f;
+    --note-bg:#eef4ff; --note-line:#5a8fff; --note-ink:#24457f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",Helvetica,Arial,sans-serif;
+    line-height:1.8; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px 80px}
+  .hero{
+    margin:0 -20px 32px; padding:56px 20px 40px;
+    background:
+      radial-gradient(1200px 400px at 80% -20%, rgba(46,159,107,.18), transparent 60%),
+      linear-gradient(160deg,#101826,#1b2a40 70%);
+    color:#fff; text-align:center;
+  }
+  .hero .badge{
+    display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:#9be564; border:1px solid rgba(155,229,100,.4); border-radius:999px;
+    padding:5px 14px; margin-bottom:18px;
+  }
+  .hero h1{font-size:40px; line-height:1.15; margin:0 0 10px; font-weight:800}
+  .hero p{margin:0; color:#c8d4e6; font-size:19px}
+  .callout{border-radius:14px; padding:18px 20px; margin:26px 0; border:1px solid var(--line)}
+  .callout p{margin:.4em 0}
+  .callout strong{color:inherit}
+  .callout .title{font-weight:800; display:block; margin-bottom:6px}
+  .warn{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn-ink)}
+  .warn .title{color:#8a5a00}
+  .good{background:var(--good-bg); border-color:var(--good-line); color:var(--good-ink)}
+  .note{background:var(--note-bg); border-color:var(--note-line); color:var(--note-ink)}
+  .mini-note{font-size:15px; color:var(--muted); border-left:3px solid var(--line); padding:4px 0 4px 14px; margin:16px 0}
+  section{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:8px 26px 24px; margin:20px 0; box-shadow:0 1px 2px rgba(20,30,50,.03)}
+  h2{font-size:24px; margin:26px 0 6px; font-weight:800; display:flex; align-items:baseline; gap:12px}
+  h2 .n{color:var(--accent); font-size:18px; font-weight:800; min-width:1.4em}
+  h3{font-size:19px; margin:24px 0 4px; font-weight:700; color:var(--accent-ink)}
+  p,li{color:var(--ink)}
+  a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px}
+  ul,ol{padding-left:22px; margin:10px 0}
+  li{margin:6px 0}
+  code{background:var(--code-bg); color:var(--code-ink); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; padding:2px 6px; border-radius:6px; white-space:nowrap}
+  .tab{display:inline-flex; align-items:center; gap:8px; font-weight:700}
+  .tab::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--c); flex:0 0 auto}
+  .dot{display:inline-flex; align-items:center; gap:9px}
+  .dot::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--c); flex:0 0 auto}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:16px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#f7f9fd; font-weight:700}
+  tr td:first-child{font-weight:700; white-space:nowrap; color:var(--accent-ink)}
+  .support{background:linear-gradient(160deg,#eafaf1,#f4f6fb); border:1px solid var(--good-line); border-radius:16px; padding:22px 24px; margin:24px 0; text-align:center}
+  .support .amt{font-size:18px; font-weight:800; color:var(--accent-ink); margin-top:8px}
+  .closing{text-align:center; margin:36px 0 0; font-size:22px; font-weight:800; color:var(--ink)}
+  .thanks-ai{text-align:center; color:var(--muted); margin:18px 0 0; font-style:italic}
+  .kicker{font-size:15px; color:var(--muted); text-align:center; margin-top:6px}
+  @media (max-width:560px){
+    .hero h1{font-size:30px} .hero p{font-size:17px} body{font-size:16px}
+    section{padding:6px 18px 18px} code{white-space:normal}
+  }
+  @media print{
+    body{background:#fff} .hero{background:#101826 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    section{box-shadow:none; break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">Betaflight · FPV</span>
+  <h1>Drone Workbench Neo</h1>
+  <p>取扱説明 —— やさしい言葉で機体のチューニングを</p>
+</div>
+
+<div class="wrap">
+
+  <div class="callout warn">
+    <span class="title">⚠️ 重要 —— はじめる前に読んでください</span>
+    <p>Neo は <strong>Betaflight の上に乗せる微調整</strong>であって、その代わりではありません。このプログラムは機体の<strong>挙動</strong>を整えます：<strong>フィルター、PID、Rates</strong> —— これが中心です（ほかに高度維持、フェイルセーフ、着陸）。</p>
+    <p>ただし、まず機体は <strong>Betaflight 本体で組み上げて設定</strong>しておく必要があります：Betaflight ファーム、ポートと UART（どこに何が配線されているか）、受信機、<strong>モーターの回転方向</strong>、送信機のモード、基本のフェイルセーフ。これらはすべて <strong>Betaflight Configurator</strong> で行い、ここではやりません。</p>
+    <p>Neo の出番はその<strong>あと</strong> —— 機体が組み上がって飛ぶようになってからです。<strong>Betaflight 専用</strong>で、iNav やほかのファームには対応しません。</p>
+    <p><strong>主役は Betaflight。Neo はその上の微調整です。</strong></p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span> これは何か、誰のためか</h2>
+    <p><strong>Drone Workbench Neo</strong> は、<strong>Betaflight</strong> ファームで動く FPV 機体を調整するための無料プログラムです。初心者のために作られています：コマンドやパラメーターを暗記する必要はありません。飛行ログ（ブラックボックス）を開くか、USB で機体をつなぐ —— するとプログラムが、どこがおかしいかを見て、何をなぜ変えるかを説明します。</p>
+
+    <div class="callout good">
+      <span class="title">いちばん大事なこと —— すべてあなたが決める</span>
+      <p>プログラムは、あなたの同意なしに機体へ何も書き込みません：</p>
+      <ul>
+        <li>どの変更も事前に「変更前 → 変更後」で表示されます；</li>
+        <li>書き込むのは、あなたの指示でボタンを押したときだけ；</li>
+        <li>うまくいかなかったときは、どの変更も<strong>「元に戻す」</strong>ボタンで戻せます。</li>
+      </ul>
+      <p>あなたが書き込みを押すまで、機体の中は何も変わりません。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> インストール（macOS）</h2>
+    <ol>
+      <li>ダウンロードしたイメージを開き、<strong>Drone Workbench Neo</strong> を「アプリケーション」フォルダへドラッグします。</li>
+      <li>初回起動：macOS が「身元不明の開発元」のアプリだと言うことがあります。有料の Apple 署名がない無料プログラムでは普通のことです。アイコンを右クリック → <strong>開く</strong> → ダイアログでもう一度<strong>開く</strong>。以降は普通のダブルクリックで起動します。</li>
+      <li>それでもシステムが許可しない場合：<strong>システム設定 → プライバシーとセキュリティ</strong>を開き、下へスクロール —— Drone Workbench Neo についての行と<strong>「このまま開く」</strong>ボタンがあります。</li>
+    </ol>
+    <div class="mini-note">動作にインターネットは不要です。ネットが要るのは「コマンド」の任意の AI モード（第&nbsp;7&nbsp;節）と、更新の確認だけです。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> 初回起動と機体の接続</h2>
+    <p>機体は二通りの方法で調整できます：</p>
+    <ul>
+      <li><strong>飛行ログから</strong> —— ブラックボックスのファイルを開くと、プログラムがその飛行を解析します。USB は不要です。</li>
+      <li><strong>USB で</strong> —— ケーブルで機体をつなぐ；するとプログラムは現在の設定をフライトコントローラーから直接読み取り、新しい設定を書き込めます。</li>
+    </ul>
+    <p><strong>USB での接続：</strong></p>
+    <ol>
+      <li><strong>「機体」</strong>タブを開きます。</li>
+      <li>USB ケーブルで機体をパソコンにつなぎます（モーターを使う確認をするならプロペラは外してください）。</li>
+      <li>プログラムが機体を見つけ、ボードとファームのバージョンを表示します。</li>
+      <li>ここから<strong>飛行ログを機体から直接ダウンロード</strong>することもできます。</li>
+    </ol>
+    <div class="callout note">
+      <span class="title">macOS について</span>
+      <p>これらの Mac では「msc」モード（機体を USB メモリとして扱う）は使えません —— システムがフリーズします。SD カード（ログがカードにある場合）はカードリーダーで読んでください。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> 画面の構成</h2>
+    <p>左はセクション（タブ）の一覧です。初心者には既定で三つだけ表示されます：</p>
+    <ul>
+      <li><span class="dot" style="--c:#ff9f1c"><strong>ウィザード</strong></span> —— 手順を一つずつ案内：手を取るように進め、必要なセクションを自分で開きます。</li>
+      <li><span class="dot" style="--c:#5aa9ff"><strong>機体</strong></span> —— 接続とログのダウンロード。</li>
+      <li><span class="dot" style="--c:#ffd27a"><strong>飛行</strong></span> —— ログから起こしたあなたの飛行の 3D 再生。</li>
+    </ul>
+    <p>すべてのセクションを見るには、一覧の下にある<strong>「高度な調整」</strong>スイッチを入れます。すると残りのタブが現れます：</p>
+    <table>
+      <thead><tr><th>セクション</th><th>何についてか</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tab" style="--c:#ff9f1c;color:#b36b00">まとめ</span></td><td>短いまとめ：機体のどこが悪く、プログラムが何を変えるよう勧めるか。</td></tr>
+        <tr><td><span class="tab" style="--c:#7cc8ff;color:#1f6fb0">コマンド</span></td><td>言葉での調整 —— テキストか音声（第&nbsp;7&nbsp;節）。</td></tr>
+        <tr><td><span class="tab" style="--c:#3ef2c8;color:#0f8f73">フィルター</span></td><td>ジャイロのフィルター：振動とモーターの過熱を取り除く。</td></tr>
+        <tr><td><span class="tab" style="--c:#ff9f1c;color:#b36b00">PID</span></td><td>操作の主要な調整（機体がスティックにどう応えるか）。</td></tr>
+        <tr><td><span class="tab" style="--c:#9be564;color:#3f8f1f">自動化</span></td><td>高度維持、信号喪失時の挙動、巡航、着陸（第&nbsp;8&nbsp;節）。</td></tr>
+        <tr><td><span class="tab" style="--c:#ff7ac8;color:#c23f8f">Rates</span></td><td>スティックへの応答の速さと鋭さ（機体の性格）。</td></tr>
+        <tr><td><span class="tab" style="--c:#ff5a5a;color:#cc2e2e">機体に書き込む</span></td><td>ためた変更は、ここからフライトコントローラーへ書き込みます。</td></tr>
+        <tr><td><span class="tab" style="--c:#b07cff;color:#6a3fc0">飛行スタイル</span></td><td>スタイル別の既成セット：なめらか、穏やか、アグレッシブなど。</td></tr>
+        <tr><td><span class="tab" style="--c:#ff8c66;color:#c2502b">Blackbox</span></td><td>解析が働くように、何を正確に記録するか。</td></tr>
+      </tbody>
+    </table>
+    <div class="mini-note">下には<strong>「軽量グラフィック」</strong>もあります —— 非力なノート PC 向け：ぼかしとアニメーションを外し、飛行を簡素に描きます。解析の精度には影響しません。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span> 初心者はどこから始めるか</h2>
+    <ol>
+      <li><strong>ウィザード</strong> —— 手順に従うだけ。何を開くか教えてくれます。</li>
+      <li>飛行ログを録る：<strong>Acro</strong> で機体を飛ばし、スティックを鋭く動かす（応答がいちばんよく出ます）。そのあと<strong>「機体」</strong>タブでログをダウンロードします。</li>
+      <li>ログを開く —— <strong>「まとめ」</strong>を見る：何を改善するか短く書かれています。</li>
+      <li>変更はたまっていき、<strong>「機体に書き込む」</strong>タブで書き込まれます —— あなたの指示で。</li>
+    </ol>
+    <div class="callout good">
+      <span class="title">黄金律</span>
+      <p>一度に一つだけ変えて、飛ばして、違いを見る。すべてのつまみを一度に回さないこと。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span> ブラックボックス（Blackbox）</h2>
+    <p>解析の良し悪しは、ログがどれだけそろっているかで決まります。<strong>Blackbox</strong> タブで、プログラムは今記録されているものと、各種チェックに足りないものを示します。たとえば：</p>
+    <ul>
+      <li>ログに<strong>加速度計</strong>がないと、着陸時の衝撃の強さが測れません；</li>
+      <li><strong>気圧計</strong>がないと、高度維持を設定できません；</li>
+      <li>ブラックボックスのメモリーが空中でいっぱいになると、着陸がログに入りません。大事な飛行の前には<strong>Blackbox のメモリーを空に</strong>してください。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span> コマンド（「コマンド」タブ）</h2>
+    <p>これは<strong>言葉での調整</strong> —— テキストか音声です。このタブには二つのモードがあります。</p>
+
+    <h3>AI なし —— コマンドの解釈</h3>
+    <p>AI をつないでいないときは、これは<strong>自由なチャットではなく</strong>、決まったコマンド集の解釈です。プログラムは限られていますが役立つ一式を理解します：</p>
+    <ul>
+      <li><strong>「yaw をもっとなめらかに」</strong>、「もっと鋭く」 —— ある軸のなめらかさ／鋭さを変える；</li>
+      <li><strong>「roll の rate を 10% 下げて」</strong> —— 軸ごとの rates（max、center、expo）を変える；</li>
+      <li><strong>「P を上げて」</strong>、「D を上げて」 —— PID に触れる；</li>
+      <li><strong>「次は？」</strong> —— 次の一歩を提案する；</li>
+      <li><strong>「元に戻す」</strong> —— 直前の変更を取り消す（「機体に書き込む」タブの<strong>「元に戻す」</strong>ボタンも同じ働きです）。</li>
+    </ul>
+    <p>どのコマンドにも、プログラムは「変更前 → 変更後」を示し、変更を書き込むのは下のボタンで、あなたの判断に従ってだけです。</p>
+    <p><strong>音声：</strong></p>
+    <ul>
+      <li>Mac では —— 入力欄のマイクボタン、または <strong>Fn&nbsp;(🌐)</strong> キーの二度押し、そして話す；</li>
+      <li>Windows では —— <strong>Win&nbsp;+&nbsp;H</strong>、そして話すと、テキストが欄に現れます。</li>
+    </ul>
+
+    <h3>AI あり —— 本物のチャット</h3>
+    <p>AI をつなぐと、このタブは<strong>本物のチャット</strong>になります：好きに書けます —— 質問、飛行への不満（「旋回で揺れる」「右に流れる」）、要望。AI は<strong>一度に一つずつ</strong>変更を提案し、書き込むのはやはりあなたです。AI は任意で、インターネットが必要です。</p>
+    <div class="mini-note">値はどこから来るか：機体が USB でつながっていれば —— 機体から；ログだけ開いていれば —— ログから（書き込むには機体をつなぐ）；どちらもなければ —— 機体をつなぐかログを開く。</div>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span> 自動化（「自動化」タブ）</h2>
+    <p>これは飛行中の自動アシストのセクションです。<strong>理解しておくべきこと：これは自動操縦ではありません。</strong>方位の保持も、帰還もありません。飛行をより安全で穏やかにする機能の集まりです。多くは新しい <strong>Betaflight 2025.12</strong> 以降のファームでのみ動きます。</p>
+    <p>このセクションはタブに分かれています：<strong>高度</strong>、<strong>安全</strong>、<strong>巡航</strong>、<strong>着陸</strong>。</p>
+
+    <h3>8.1 高度 —— 高度維持（ALTHOLD）</h3>
+    <p><strong>これは何か。</strong><strong>ALTHOLD</strong> モード：スロットルスティックが中央にある間、機体は自分で高度を保ちます。Betaflight <strong>2025.12</strong> から登場 —— 古いファームにはありません。高度は<strong>気圧計</strong>（または GPS）から取ります；気圧計がないと高度維持は働きません。</p>
+    <p><strong>ホバリング測定の録り方：</strong></p>
+    <ol>
+      <li>ブラックボックス（Blackbox）と気圧計をオンにします。</li>
+      <li>ANGLE モード、ALTHOLD はオフ。2–3 メートルまで上げます。</li>
+      <li>その場で 20–30 秒ホバリングし、スロットルでそっと高度を直します。二、三回に分けても構いません。</li>
+      <li>着陸し、ログを読み込み、「高度」タブを開きます。</li>
+    </ol>
+    <p>ホバリング点は重量とバッテリーで変わります：カメラやバッテリーを替えたら —— 測り直してください。</p>
+    <p><strong>何が設定され、何を受け持つか：</strong></p>
+    <ul>
+      <li><code>ap_hover_throttle</code> —— ALTHOLD が高度を保ち始めるスロットル（基準点）。</li>
+      <li><code>thr_mid</code> —— スティック上でホバリング点がどこか（50 = 中央）。</li>
+      <li><code>thr_hover</code> —— その点でスロットルがどれだけか。</li>
+      <li>ホバリング周りの「不感帯」。ここではスティックを動かしても何も変わりません。</li>
+    </ul>
+    <p><strong>バッテリー電圧降下の補償</strong>（<code>vbat_sag_compensation</code>）：バッテリーが減るにつれ、フライトコントローラーが自分でモーターにスロットルを足し、ホバリングのスロットルは満充電から空まで同じに保たれます。0 —— オフ、100 —— 全補償。フライトコントローラーが電圧を正確に報告するときだけ正しく働きます —— テスターで照合してください。</p>
+    <p><strong>ALTHOLD の使い方：</strong></p>
+    <ol>
+      <li>Betaflight Configurator の <strong>Modes</strong> タブで、ALTHOLD を空いているスイッチ（AUX）に割り当てます。</li>
+      <li>ALTHOLD をすでにオンにしたままアームはできません：先にアーム、次にスイッチ。</li>
+      <li>スロットルスティックが中央 —— 高度を保つ。中央より上 —— 上昇、下 —— 下降。</li>
+      <li>スロットルスティックがゼロ —— やはり高度を保ちます（スロットルゼロでは Betaflight は設定高度を変えません）。スロットルを放してホバリングできます。</li>
+      <li><strong>抜けるのは正しい手順だけ：</strong>まずスロットルスティックを中央に戻し、それから ALTHOLD をオフにします。スロットルスティックがゼロのまま ALTHOLD をオフにすると —— モーターがアイドルまで落ち、機体は落下し始めます。</li>
+    </ol>
+    <div class="callout warn">
+      <span class="title">はじめのうちは</span>
+      <p>低く（2–3&nbsp;m）、草の上で、指をスイッチに添えて試してください。気圧計は風とプロペラの吹き下ろしが苦手です：1 メートルほどの高度の揺らぎは正常です。むき出しの気圧計は、スポンジの切れ端で覆っておくのがよいです。</p>
+    </div>
+
+    <h3>8.2 安全 —— 信号喪失時に機体がすること（failsafe）</h3>
+    <p>送信機からの信号が失われると、機体は <strong>failsafe</strong> に設定された通りに動きます。選択肢（<code>failsafe_procedure</code>）：</p>
+    <ul>
+      <li><strong>DROP</strong> —— 数秒後にモーターが切れ、機体が落ちます。</li>
+      <li><strong>AUTO-LAND</strong> —— 機体が水平になり、着陸スロットルを保ちながらゆっくり降ります；<code>failsafe_landing_time</code> 秒後にモーターが切れます。</li>
+      <li><strong>GPS-RESCUE</strong> —— GPS があれば機体は離陸地点まで飛んで着陸します。衛星がなければその場に降ります。</li>
+    </ul>
+    <p>プログラムはこれらの設定を<strong>つながっている機体から直接</strong>読み取り（ログにはありません）、安全な選択肢を提案します —— たいていは落下を着陸に置き換えます。着陸スロットルはあなたのホバリング測定から計算します。</p>
+    <div class="callout warn">
+      <span class="title">failsafe は机上で試す —— 必須、プロペラなしで！</span>
+      <ol>
+        <li>プロペラを外します。機体を机に置き、バッテリーを接続。</li>
+        <li>アームして、スロットルを中央より少し上まで上げます。</li>
+        <li>送信機を切ります。</li>
+        <li>DROP：数秒でモーターが止まる。AUTO-LAND：モーターが着陸スロットルで回り、<code>failsafe_landing_time</code> 秒後に止まる。</li>
+        <li>送信機を入れ直し、操作が戻ることを確かめます。</li>
+      </ol>
+      <p>failsafe を変えるたびに、こうして試してください。</p>
+    </div>
+
+    <h3>8.3 巡航 —— 高度維持のままの水平前進</h3>
+    <p>機体は自分で高度と水平を保ち（ALTHOLD）、送信機のスイッチが一定の前傾を加えます —— 機体は一つの高度で水平に前進し、あなたは yaw だけで舵を取ります。<strong>方位は自分で保たれません</strong>：コンパスと GPS がないと機体はゆっくり流れ、風に押されます。送信機（EdgeTX）で pitch チャンネルのミックスを通して設定します —— セクション内で順を追って示します。</p>
+    <div class="callout note">
+      <p>これもやはり<strong>自動操縦ではありません</strong>：方位の保持も帰還もなし。送信機が失われれば failsafe が働きます —— ですからまず「安全」タブで、落下の代わりに着陸を設定してください。</p>
+    </div>
+
+    <h3>8.4 着陸 —— Air Mode、EZ Landing、着地でのディスアーム</h3>
+    <ul>
+      <li><strong>Air Mode</strong> —— スロットルゼロでも機体は操作可能のままです（姿勢を保つためモーターが回り上がることがあります）。</li>
+      <li><strong>EZ Landing</strong>（Betaflight 4.5 から）—— 地面近くでモーターが機体を跳ね上げないようにします：スティックが中央のとき、決めた上限以上は足しません。</li>
+      <li><strong>着地でのディスアーム</strong>（<code>landing_disarm_threshold</code>）—— 地面に当たったときモーターを切りますが、スロットルがゼロでスティックが中央（または ALTHOLD）のときだけです。既定ではオフ（<strong>0</strong>）。安全なしきい値を選ぶには、空中でスロットルをゼロに落とすログが必要です —— さもないと機体が飛行中にディスアームしかねません。</li>
+      <li><code>small_angle</code> —— 機体がまだアームする最大の傾き。180 —— どの向きでも（投げてアームするのに便利ですが、逆さまでもアームします）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">9</span> うまくいかないとき</h2>
+    <ul>
+      <li><strong>機体が USB でつながらない：</strong>ケーブルを確認（充電専用でデータが通らないものもあります）、別のポートを試す；macOS では「msc」モードを使わない。</li>
+      <li><strong>高度維持がない：</strong>Betaflight 2025.12+ のファームと、ボード上の気圧計が必要です。</li>
+      <li><strong>着陸がログに入らなかった：</strong>ブラックボックスのメモリーがあふれました —— 飛行前に空にしてください。</li>
+      <li><strong>PID の解析が不正確：</strong>ログが ANGLE/HORIZON で録られています。<strong>Acro</strong> でスティックを鋭く動かした飛行が必要です。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span> 不具合を見つけた、質問がある？</h2>
+    <p>このプログラムは一人で作っており、フィードバックが改善に役立ちます。何かが動かない、計算が不正確、あるいはアイデアがある —— どうぞご連絡ください：</p>
+    <ul>
+      <li><strong>Telegram</strong> —— 質問、提案、お知らせ、新バージョン：<a href="https://t.me/droneworkbenchneo">t.me/droneworkbenchneo</a></li>
+      <li><strong>GitHub Issues</strong> —— バグや技術的な指摘に（上級者向け）：<a href="https://github.com/sinoptik1968/drone-workbench-neo/issues">github.com/sinoptik1968/drone-workbench-neo/issues</a>（リポジトリが公開されたら使えます）。</li>
+    </ul>
+    <p>遠慮なくどうぞ：何をして何がうまくいかなかったか、詳しいほど —— できればログを添えていただけると —— それだけ早く直せます。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">11</span> 作者と支援</h2>
+    <p>Drone Workbench Neo は無料のプログラムです。一人で作っています —— 自分のために作り、コミュニティに差し出しています。</p>
+    <p>プログラムが役に立ち、作者を支援したいと思ったら、下のリンクからできます。</p>
+    <div class="support">
+      作者を支援する
+      <div class="amt"><a href="https://send.monobank.ua/jar/9KUmEyRJ3q" style="color:inherit">send.monobank.ua/jar/9KUmEyRJ3q</a></div>
+    </div>
+    <p class="thanks-ai">人工知能に特別な感謝を —— このプログラムの制作を手伝ってくれたことに。</p>
+    <p class="kicker">Neo を使ってくれてありがとう。</p>
+    <p class="closing">驚くほど、そして思いのままの飛行を。<br>主役はあなたです。</p>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14202b"/>
+      <stop offset="1" stop-color="#060a0e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#3ef2c8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#3ef2c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a3a48"/>
+      <stop offset=".5" stop-color="#7d98ad"/>
+      <stop offset="1" stop-color="#2a3a48"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3ef2c8"/>
+      <stop offset=".6" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#ff9f1c"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <g clip-path="url(#sq)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+    <g stroke="#ffffff" stroke-opacity=".05" stroke-width="2">
+      <path d="M100 260H924M100 420H924M100 580H924M100 740H924M260 100V924M420 100V924M580 100V924M740 100V924"/>
+    </g>
+    <path d="M150 770 C 260 770 300 640 360 700 S 450 520 512 600 S 600 380 660 560 S 760 690 874 650" fill="none" stroke="url(#wave)" stroke-width="18" stroke-linecap="round" filter="url(#soft)" opacity=".7"/>
+    <path d="M150 770 C 260 770 300 640 360 700 S 450 520 512 600 S 600 380 660 560 S 760 690 874 650" fill="none" stroke="url(#wave)" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(512 430)">
+    <rect x="-250" y="-17" width="500" height="34" rx="17" fill="url(#arm)" transform="rotate(35)"/>
+    <rect x="-250" y="-17" width="500" height="34" rx="17" fill="url(#arm)" transform="rotate(-35)"/>
+    <g fill="none" stroke="#3ef2c8" stroke-width="10">
+      <ellipse cx="-205" cy="-143" rx="105" ry="42" opacity=".9"/>
+      <ellipse cx="205" cy="-143" rx="105" ry="42" opacity=".9"/>
+      <ellipse cx="-205" cy="143" rx="105" ry="42" opacity=".9"/>
+      <ellipse cx="205" cy="143" rx="105" ry="42" opacity=".9"/>
+    </g>
+    <g fill="none" stroke="#3ef2c8" stroke-width="22" filter="url(#soft)" opacity=".5">
+      <ellipse cx="-205" cy="-143" rx="105" ry="42"/>
+      <ellipse cx="205" cy="-143" rx="105" ry="42"/>
+      <ellipse cx="-205" cy="143" rx="105" ry="42"/>
+      <ellipse cx="205" cy="143" rx="105" ry="42"/>
+    </g>
+    <g fill="#d8e6f0">
+      <circle cx="-205" cy="-143" r="16"/><circle cx="205" cy="-143" r="16"/>
+      <circle cx="-205" cy="143" r="16"/><circle cx="205" cy="143" r="16"/>
+    </g>
+    <rect x="-70" y="-95" width="140" height="190" rx="34" fill="#1b2733" stroke="#3ef2c8" stroke-width="7"/>
+    <circle cx="0" cy="-58" r="20" fill="#3ef2c8"/>
+    <circle cx="0" cy="-58" r="34" fill="#3ef2c8" opacity=".35" filter="url(#soft)"/>
+  </g>
+</svg>

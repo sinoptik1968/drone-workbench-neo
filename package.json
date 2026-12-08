@@ -1,0 +1,104 @@
+{
+  "name": "drone-workbench-neo",
+  "productName": "Drone Workbench Neo",
+  "private": true,
+  "version": "0.39.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "app:dev": "vite build && electron .",
+    "app:mac": "bash launcher/make-icon.sh && vite build && electron-builder --mac --universal",
+    "app:win": "bash launcher/make-icon.sh && vite build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "semver": "^7.8.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/semver": "^7.8.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "43.8.4",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.89.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  },
+  "main": "electron/main.cjs",
+  "description": "Betaflight Blackbox analysis and tuning helper",
+  "author": "Сенека",
+  "license": "MIT",
+  "build": {
+    "afterSign": "launcher/sign-mac.cjs",
+    "appId": "local.drone-workbench-neo",
+    "productName": "Drone Workbench Neo",
+    "copyright": "© 2026 Сенека",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "docs/instruction-*.html",
+      "package.json",
+      "!dist/dev-samples/**"
+    ],
+    "mac": {
+      "target": [
+        "dir",
+        "zip"
+      ],
+      "icon": "build-icons/icon.icns",
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "minimumSystemVersion": "12.0",
+      "extendInfo": {
+        "NSRemovableVolumesUsageDescription": "Drone Workbench Neo читает логи Blackbox с SD-карты дрона."
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "bfl",
+          "BFL",
+          "bbl",
+          "BBL"
+        ],
+        "name": "Betaflight Blackbox log",
+        "description": "Betaflight Blackbox log",
+        "role": "Viewer",
+        "rank": "Owner"
+      }
+    ],
+    "win": {
+      "icon": "build-icons/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Drone Workbench Neo",
+      "artifactName": "Drone-Workbench-Neo-${version}-windows-setup.${ext}"
+    }
+  },
+  "updateRepo": "sinoptik1968/drone-workbench-neo",
+  "iconLabel": "NEO",
+  "iconLabelColor": [190, 150, 255],
+  "updateTag": "neo-v",
+  "links": {
+    "feedbackRepo": "sinoptik1968/drone-workbench-neo",
+    "telegram": "https://t.me/droneworkbenchneo",
+    "donate": "https://send.monobank.ua/jar/9KUmEyRJ3q"
+  }
+}

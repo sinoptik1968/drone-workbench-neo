@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Workbench Neo — Guida</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1b2330; --muted:#5b6880;
+    --line:#e5e9f2; --accent:#2e9f6b; --accent-ink:#156a45;
+    --code-bg:#eef2f8; --code-ink:#2a3a52;
+    --warn-bg:#fff6e6; --warn-line:#f0a500; --warn-ink:#7a5600;
+    --good-bg:#eafaf1; --good-line:#2e9f6b; --good-ink:#15603f;
+    --note-bg:#eef4ff; --note-line:#5a8fff; --note-ink:#24457f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px 80px}
+  .hero{
+    margin:0 -20px 32px; padding:56px 20px 40px;
+    background:
+      radial-gradient(1200px 400px at 80% -20%, rgba(46,159,107,.18), transparent 60%),
+      linear-gradient(160deg,#101826,#1b2a40 70%);
+    color:#fff; text-align:center;
+  }
+  .hero .badge{
+    display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:#9be564; border:1px solid rgba(155,229,100,.4); border-radius:999px;
+    padding:5px 14px; margin-bottom:18px;
+  }
+  .hero h1{font-size:40px; line-height:1.15; margin:0 0 10px; font-weight:800}
+  .hero p{margin:0; color:#c8d4e6; font-size:19px}
+  .callout{border-radius:14px; padding:18px 20px; margin:26px 0; border:1px solid var(--line)}
+  .callout p{margin:.4em 0}
+  .callout strong{color:inherit}
+  .callout .title{font-weight:800; display:block; margin-bottom:6px}
+  .warn{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn-ink)}
+  .warn .title{color:#8a5a00}
+  .good{background:var(--good-bg); border-color:var(--good-line); color:var(--good-ink)}
+  .note{background:var(--note-bg); border-color:var(--note-line); color:var(--note-ink)}
+  .mini-note{font-size:15px; color:var(--muted); border-left:3px solid var(--line); padding:4px 0 4px 14px; margin:16px 0}
+  section{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:8px 26px 24px; margin:20px 0; box-shadow:0 1px 2px rgba(20,30,50,.03)}
+  h2{font-size:24px; margin:26px 0 6px; font-weight:800; display:flex; align-items:baseline; gap:12px}
+  h2 .n{color:var(--accent); font-size:18px; font-weight:800; min-width:1.4em}
+  h3{font-size:19px; margin:24px 0 4px; font-weight:700; color:var(--accent-ink)}
+  p,li{color:var(--ink)}
+  a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px}
+  ul,ol{padding-left:22px; margin:10px 0}
+  li{margin:6px 0}
+  code{background:var(--code-bg); color:var(--code-ink); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; padding:2px 6px; border-radius:6px; white-space:nowrap}
+  .tab{display:inline-flex; align-items:center; gap:8px; font-weight:700}
+  .tab::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--c); flex:0 0 auto}
+  .dot{display:inline-flex; align-items:center; gap:9px}
+  .dot::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--c); flex:0 0 auto}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:16px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#f7f9fd; font-weight:700}
+  tr td:first-child{font-weight:700; white-space:nowrap; color:var(--accent-ink)}
+  .support{background:linear-gradient(160deg,#eafaf1,#f4f6fb); border:1px solid var(--good-line); border-radius:16px; padding:22px 24px; margin:24px 0; text-align:center}
+  .support .amt{font-size:18px; font-weight:800; color:var(--accent-ink); margin-top:8px}
+  .closing{text-align:center; margin:36px 0 0; font-size:22px; font-weight:800; color:var(--ink)}
+  .thanks-ai{text-align:center; color:var(--muted); margin:18px 0 0; font-style:italic}
+  .kicker{font-size:15px; color:var(--muted); text-align:center; margin-top:6px}
+  @media (max-width:560px){
+    .hero h1{font-size:30px} .hero p{font-size:17px} body{font-size:16px}
+    section{padding:6px 18px 18px} code{white-space:normal}
+  }
+  @media print{
+    body{background:#fff} .hero{background:#101826 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    section{box-shadow:none; break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">Betaflight · FPV</span>
+  <h1>Drone Workbench Neo</h1>
+  <p>Guida — la regolazione del drone spiegata con parole semplici</p>
+</div>
+
+<div class="wrap">
+
+  <div class="callout warn">
+    <span class="title">⚠️ Importante — leggi prima di iniziare</span>
+    <p>Neo è una <strong>regolazione fine sopra Betaflight</strong>, non un suo sostituto. Il programma aiuta a impostare il <strong>comportamento</strong> del drone: <strong>filtri, PID e rates</strong> — è la sua base (più il mantenimento di quota, il failsafe e l'atterraggio).</p>
+    <p>Ma prima il drone deve essere <strong>assemblato e configurato in Betaflight stesso</strong>: firmware Betaflight, porte e UART (cosa è saldato dove), il ricevitore, il <strong>senso di rotazione dei motori</strong>, le modalità sulla radio, il failsafe di base. Tutto questo si fa in <strong>Betaflight Configurator</strong>, non qui.</p>
+    <p>Neo entra <strong>dopo</strong> — quando il drone è costruito e vola. Funziona <strong>solo con Betaflight</strong>: non con iNav né con altri firmware.</p>
+    <p><strong>Betaflight comanda. Neo è la regolazione fine sopra di esso.</strong></p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span> Cos'è e per chi</h2>
+    <p><strong>Drone Workbench Neo</strong> è un programma gratuito per regolare un drone FPV con firmware <strong>Betaflight</strong>. È fatto per i principianti: non serve sapere comandi e parametri a memoria. Apri un registro di volo (la blackbox) o colleghi il drone via USB — e il programma guarda cosa non va e spiega cosa cambiare e perché.</p>
+
+    <div class="callout good">
+      <span class="title">La cosa principale — decidi tutto tu</span>
+      <p>Il programma non scrive nulla nel drone senza il tuo consenso:</p>
+      <ul>
+        <li>ogni modifica è mostrata in anticipo come «prima&nbsp;→&nbsp;dopo»;</li>
+        <li>viene scritta solo al tuo comando, con un pulsante;</li>
+        <li>se qualcosa è andato storto, ogni modifica si può annullare con il pulsante <strong>«Annulla»</strong>.</li>
+      </ul>
+      <p>Finché non premi scrivi, nel drone non cambia nulla.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> Installazione (macOS)</h2>
+    <ol>
+      <li>Apri l'immagine scaricata e trascina <strong>Drone Workbench Neo</strong> nella cartella Applicazioni.</li>
+      <li>Primo avvio: macOS potrebbe dire che il programma è di uno «sviluppatore non identificato». Per un programma gratuito senza firma a pagamento di Apple è normale. Clic destro sull'icona → <strong>Apri</strong> → nella finestra, <strong>Apri</strong> di nuovo. Poi si avvia con un normale doppio clic.</li>
+      <li>Se il sistema ancora non lo permette: apri <strong>Impostazioni di Sistema → Privacy e sicurezza</strong>, scorri in basso — ci sarà una riga su Drone Workbench Neo e un pulsante <strong>«Apri comunque»</strong>.</li>
+    </ol>
+    <div class="mini-note">Il programma non ha bisogno di internet per funzionare. Internet serve solo per la modalità IA opzionale in «Comandi» (sezione&nbsp;7) e per controllare gli aggiornamenti.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> Primo avvio e collegamento del drone</h2>
+    <p>Puoi regolare il drone in due modi:</p>
+    <ul>
+      <li><strong>Da un registro di volo</strong> — apri un file blackbox e il programma analizza il volo. Non serve l'USB.</li>
+      <li><strong>Via USB</strong> — colleghi il drone con un cavo; allora il programma vede le impostazioni attuali direttamente dal controllore di volo e può scriverne di nuove.</li>
+    </ul>
+    <p><strong>Collegamento via USB:</strong></p>
+    <ol>
+      <li>Apri la scheda <strong>«Drone»</strong>.</li>
+      <li>Collega il drone al computer con un cavo USB (senza eliche se hai intenzione di provare qualcosa con i motori).</li>
+      <li>Il programma trova il drone e mostra la scheda e la versione del firmware.</li>
+      <li>Da qui puoi anche <strong>scaricare il registro di volo</strong> direttamente dal drone.</li>
+    </ol>
+    <div class="callout note">
+      <span class="title">Su macOS</span>
+      <p>Su questi Mac non si può usare la modalità «msc» (il drone come chiavetta USB) — il sistema si blocca. Leggi la scheda SD (se il registro è sulla scheda) con un lettore di schede.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> Com'è organizzata la finestra</h2>
+    <p>A sinistra c'è l'elenco delle sezioni (schede). Un principiante ne vede per impostazione predefinita solo tre:</p>
+    <ul>
+      <li><span class="dot" style="--c:#ff9f1c"><strong>Assistente</strong></span> — un percorso passo passo: ti prende per mano e apre da sé le sezioni giuste.</li>
+      <li><span class="dot" style="--c:#5aa9ff"><strong>Drone</strong></span> — collegamento e download del registro.</li>
+      <li><span class="dot" style="--c:#ffd27a"><strong>Volo</strong></span> — riproduzione 3D del tuo volo dal registro.</li>
+    </ul>
+    <p>Per vedere tutte le sezioni, attiva l'interruttore <strong>«Regolazione avanzata»</strong> in fondo all'elenco. Compaiono allora le altre schede:</p>
+    <table>
+      <thead><tr><th>Sezione</th><th>Di cosa si tratta</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tab" style="--c:#ff9f1c;color:#b36b00">Riepilogo</span></td><td>Un breve riepilogo: cosa non va nel drone e cosa il programma propone di cambiare.</td></tr>
+        <tr><td><span class="tab" style="--c:#7cc8ff;color:#1f6fb0">Comandi</span></td><td>Regolazione a parole — per testo o voce (sezione&nbsp;7).</td></tr>
+        <tr><td><span class="tab" style="--c:#3ef2c8;color:#0f8f73">Filtri</span></td><td>Filtri del giroscopio: togliere vibrazioni e surriscaldamento dei motori.</td></tr>
+        <tr><td><span class="tab" style="--c:#ff9f1c;color:#b36b00">PID</span></td><td>La regolazione principale del controllo (come il drone risponde agli stick).</td></tr>
+        <tr><td><span class="tab" style="--c:#9be564;color:#3f8f1f">Automazione</span></td><td>Mantenimento di quota, comportamento in perdita di segnale, crociera, atterraggio (sezione&nbsp;8).</td></tr>
+        <tr><td><span class="tab" style="--c:#ff7ac8;color:#c23f8f">Rates</span></td><td>Velocità e prontezza della risposta agli stick (il carattere del drone).</td></tr>
+        <tr><td><span class="tab" style="--c:#ff5a5a;color:#cc2e2e">Scrivi nel drone</span></td><td>Le modifiche raccolte vengono scritte da qui nel controllore di volo.</td></tr>
+        <tr><td><span class="tab" style="--c:#b07cff;color:#6a3fc0">Stile di volo</span></td><td>Set pronti per stile: morbido, calmo, aggressivo, ecc.</td></tr>
+        <tr><td><span class="tab" style="--c:#ff8c66;color:#c2502b">Blackbox</span></td><td>Cosa registrare esattamente perché l'analisi funzioni.</td></tr>
+      </tbody>
+    </table>
+    <div class="mini-note">In basso c'è anche <strong>«Grafica leggera»</strong> — per un portatile poco potente: toglie sfocatura e animazioni, il volo è disegnato in modo più semplice. Non influisce sulla precisione dell'analisi.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span> Da dove parte un principiante</h2>
+    <ol>
+      <li><strong>Assistente</strong> — segui semplicemente i passi, ti dirà cosa aprire.</li>
+      <li>Registra un volo: fai volare il drone in <strong>Acro</strong> con movimenti decisi degli stick (così si vede meglio la risposta), poi scarica il registro nella scheda <strong>«Drone»</strong>.</li>
+      <li>Apri il registro — guarda il <strong>«Riepilogo»</strong>: dice in breve cosa migliorare.</li>
+      <li>Le modifiche si accumulano e vengono scritte nella scheda <strong>«Scrivi nel drone»</strong> — al tuo comando.</li>
+    </ol>
+    <div class="callout good">
+      <span class="title">La regola d'oro</span>
+      <p>Cambia una cosa alla volta, vola, guarda la differenza. Non girare tutte le manopole insieme.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span> La scatola nera (Blackbox)</h2>
+    <p>L'analisi vale quanto è completo il registro. Nella scheda <strong>Blackbox</strong> il programma mostra cosa viene registrato ora e cosa manca per i vari controlli. Per esempio:</p>
+    <ul>
+      <li>senza <strong>accelerometro</strong> nel registro non si può misurare la forza dell'impatto all'atterraggio;</li>
+      <li>senza <strong>barometro</strong> non si può impostare il mantenimento di quota;</li>
+      <li>se la memoria della blackbox si è riempita in aria, l'atterraggio non arriverà nel registro. Prima di un volo importante, <strong>svuota la memoria della Blackbox</strong>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span> Comandi (scheda «Comandi»)</h2>
+    <p>È la regolazione <strong>a parole</strong> — per testo o voce. La scheda ha due modalità.</p>
+
+    <h3>Senza IA — analisi dei comandi</h3>
+    <p>Senza IA collegata questa <strong>non è una chat libera</strong>, ma l'analisi di un insieme fisso di comandi. Il programma capisce un insieme limitato ma utile:</p>
+    <ul>
+      <li><strong>«rendi lo yaw più morbido»</strong>, «rendi più deciso» — cambia morbidezza/prontezza su un asse;</li>
+      <li><strong>«abbassa il rate di roll del 10%»</strong> — cambia i rates (max, center, expo) per asse;</li>
+      <li><strong>«alza la P»</strong>, «alza la D» — tocca il PID;</li>
+      <li><strong>«e poi?»</strong> — propone il passo successivo;</li>
+      <li><strong>«annulla»</strong> — annulla l'ultima modifica (lo stesso fa il pulsante <strong>«Annulla»</strong> nella scheda «Scrivi nel drone»).</li>
+    </ul>
+    <p>Per ogni comando il programma mostra «prima&nbsp;→&nbsp;dopo», e scrive la modifica solo con il pulsante qui sotto, secondo la tua decisione.</p>
+    <p><strong>Voce:</strong></p>
+    <ul>
+      <li>su Mac — il pulsante del microfono nel campo di inserimento o un doppio tocco del tasto <strong>Fn&nbsp;(🌐)</strong>, poi parla;</li>
+      <li>su Windows — <strong>Win&nbsp;+&nbsp;H</strong>, poi parla, il testo compare nel campo.</li>
+    </ul>
+
+    <h3>Con IA — una vera chat</h3>
+    <p>Se colleghi l'IA, la scheda diventa una <strong>vera chat</strong>: puoi scrivere come vuoi — domande, lamentele sul volo («vibra in curva», «tira a destra»), richieste. L'IA propone <strong>una modifica alla volta</strong>, e a scrivere sei comunque tu. L'IA è opzionale e richiede internet.</p>
+    <div class="mini-note">Da dove vengono i valori: se il drone è collegato via USB — dal drone; se è aperto solo un registro — dal registro (per scrivere, collega il drone); se non c'è né l'uno né l'altro — collega il drone o apri un registro.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span> Automazione (scheda «Automazione»)</h2>
+    <p>È la sezione degli aiuti automatici in volo. <strong>Importante da capire: questo non è un pilota automatico.</strong> Non c'è mantenimento di rotta né ritorno a casa. È un insieme di funzioni che rendono il volo più sicuro e tranquillo. La maggior parte funziona solo con firmware <strong>Betaflight 2025.12</strong> recente e più nuovo.</p>
+    <p>La sezione è divisa in schede: <strong>Altitudine</strong>, <strong>Sicurezza</strong>, <strong>Crociera</strong>, <strong>Atterraggio</strong>.</p>
+
+    <h3>8.1 Altitudine — mantenimento di quota (ALTHOLD)</h3>
+    <p><strong>Cos'è.</strong> La modalità <strong>ALTHOLD</strong>: il drone tiene la quota da solo finché lo stick del gas è al centro. È comparsa in Betaflight <strong>2025.12</strong> — i firmware più vecchi non ce l'hanno. La quota il drone la prende dal <strong>barometro</strong> (o dal GPS); senza barometro il mantenimento di quota non funziona.</p>
+    <p><strong>Come registrare una misura di volo stazionario:</strong></p>
+    <ol>
+      <li>Attiva la blackbox e il barometro.</li>
+      <li>Modalità ANGLE, ALTHOLD disattivato. Sali a 2–3 metri.</li>
+      <li>Resta in stazionario sul posto per 20–30 secondi, correggendo dolcemente la quota con il gas. Puoi farlo in due o tre riprese.</li>
+      <li>Atterra, carica il registro e apri la scheda «Altitudine».</li>
+    </ol>
+    <p>Il punto di stazionario dipende dal peso e dalla batteria: se cambi la camera o la batteria — rimisura.</p>
+    <p><strong>Cosa si imposta e di cosa è responsabile:</strong></p>
+    <ul>
+      <li><code>ap_hover_throttle</code> — il gas dal quale ALTHOLD inizia a tenere la quota (il punto di riferimento).</li>
+      <li><code>thr_mid</code> — dove si trova il punto di stazionario sullo stick (50 = centro).</li>
+      <li><code>thr_hover</code> — quanto gas c'è in quel punto.</li>
+      <li>la «zona morta» attorno allo stazionario dove lo stick non cambia nulla.</li>
+    </ul>
+    <p><strong>Compensazione del calo della batteria</strong> (<code>vbat_sag_compensation</code>): man mano che la batteria si scarica, il controllore di volo aggiunge da solo gas ai motori, e il gas di stazionario resta uguale dalla batteria piena a quella scarica. 0 — disattivato, 100 — compensazione totale. Funziona correttamente solo se il controllore di volo indica la tensione con precisione — verifica con il multimetro.</p>
+    <p><strong>Come usare ALTHOLD:</strong></p>
+    <ol>
+      <li>In Betaflight Configurator, scheda <strong>Modes</strong>, assegna ALTHOLD a un interruttore libero (AUX).</li>
+      <li>Non puoi armare con ALTHOLD già attivo: prima l'armamento, poi l'interruttore.</li>
+      <li>Stick del gas al centro — tiene la quota. Sopra il centro — sale, sotto — scende.</li>
+      <li>Stick del gas a zero — tiene comunque la quota (a gas zero Betaflight non cambia la quota impostata). Puoi lasciare il gas e restare in stazionario.</li>
+      <li><strong>Esci solo nel modo corretto:</strong> prima riporta lo stick del gas al centro, poi disattiva ALTHOLD. Se disattivi ALTHOLD con lo stick del gas a zero — i motori scendono al minimo e il drone inizia a cadere.</li>
+    </ol>
+    <div class="callout warn">
+      <span class="title">La prima volta</span>
+      <p>Prova basso (2–3&nbsp;m), sull'erba, il dito sull'interruttore. Il barometro non ama il vento né il flusso delle eliche: oscillazioni di quota di circa un metro sono normali. Un barometro scoperto è meglio coprirlo con un pezzetto di gommapiuma.</p>
+    </div>
+
+    <h3>8.2 Sicurezza — cosa fa il drone in perdita di segnale (failsafe)</h3>
+    <p>Se il segnale dalla radio si perde, il drone fa ciò che è impostato nel <strong>failsafe</strong>. Opzioni (<code>failsafe_procedure</code>):</p>
+    <ul>
+      <li><strong>DROP</strong> — dopo un paio di secondi i motori si spengono e il drone cade.</li>
+      <li><strong>AUTO-LAND</strong> — il drone si livella, tiene il gas di atterraggio e scende lentamente; dopo <code>failsafe_landing_time</code> secondi i motori si spengono.</li>
+      <li><strong>GPS-RESCUE</strong> — con il GPS il drone vola al punto di decollo e atterra. Senza satelliti atterra sul posto.</li>
+    </ul>
+    <p>Il programma legge queste impostazioni <strong>direttamente dal drone collegato</strong> (non sono nel registro) e propone un'opzione sicura — di solito sostituire la caduta con un atterraggio. Il gas di atterraggio lo calcola dalla tua misura di stazionario.</p>
+    <div class="callout warn">
+      <span class="title">Prova il failsafe sul tavolo — obbligatorio, senza eliche!</span>
+      <ol>
+        <li>Togli le eliche. Drone sul tavolo, batteria collegata.</li>
+        <li>Arma e alza il gas un po' sopra la metà.</li>
+        <li>Spegni la radio.</li>
+        <li>DROP: i motori si fermano in un paio di secondi. AUTO-LAND: i motori girano al gas di atterraggio e si fermano dopo <code>failsafe_landing_time</code> secondi.</li>
+        <li>Riaccendi la radio e assicurati che il controllo torni.</li>
+      </ol>
+      <p>Prova così dopo ogni modifica del failsafe.</p>
+    </div>
+
+    <h3>8.3 Crociera — volo dritto in avanti con mantenimento di quota</h3>
+    <p>Il drone tiene da solo quota e orizzonte (ALTHOLD), e un interruttore sulla radio aggiunge un'inclinazione costante in avanti — il drone vola dritto in avanti a una quota, tu dirigi solo con lo yaw. <strong>La rotta non si tiene da sola</strong>: senza bussola e GPS il drone deriva lentamente e il vento lo spinge. Si imposta sulla radio (EdgeTX) tramite un mix del canale di pitch — mostrato passo passo nella sezione stessa.</p>
+    <div class="callout note">
+      <p>Resta comunque <strong>non un pilota automatico</strong>: niente mantenimento di rotta né ritorno a casa. Se la radio si perde, scatta il failsafe — quindi imposta prima un atterraggio al posto della caduta nella scheda «Sicurezza».</p>
+    </div>
+
+    <h3>8.4 Atterraggio — Air Mode, EZ Landing, disarmo all'impatto</h3>
+    <ul>
+      <li><strong>Air Mode</strong> — a gas zero il drone resta controllabile (i motori possono accelerare per tenere il livello).</li>
+      <li><strong>EZ Landing</strong> (dal Betaflight 4.5) — vicino al suolo impedisce ai motori di far rimbalzare il drone: con gli stick al centro, non aggiungono più di un limite impostato.</li>
+      <li><strong>Disarmo all'impatto</strong> (<code>landing_disarm_threshold</code>) — spegne i motori all'impatto a terra, ma solo quando il gas è a zero e gli stick al centro (o in ALTHOLD). Disattivato per impostazione predefinita (<strong>0</strong>). Per scegliere una soglia sicura serve un registro in cui porti il gas a zero in aria — altrimenti il drone potrebbe disarmarsi in volo.</li>
+      <li><code>small_angle</code> — la massima inclinazione con cui il drone si arma ancora. 180 — in qualsiasi orientamento (comodo per armare al lancio, ma si arma anche capovolto).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">9</span> Se qualcosa non va</h2>
+    <ul>
+      <li><strong>Il drone non si collega via USB:</strong> controlla il cavo (alcuni sono solo di ricarica, senza dati), prova un'altra porta; su macOS non usare la modalità «msc».</li>
+      <li><strong>Nessun mantenimento di quota:</strong> serve firmware Betaflight 2025.12+ e un barometro sulla scheda.</li>
+      <li><strong>L'atterraggio non è arrivato nel registro:</strong> la memoria della blackbox è traboccata — svuotala prima del volo.</li>
+      <li><strong>L'analisi del PID è imprecisa:</strong> il registro è stato fatto in ANGLE/HORIZON. Serve un volo in <strong>Acro</strong> con movimenti decisi degli stick.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span> Hai trovato un errore o hai una domanda?</h2>
+    <p>Il programma è fatto da una sola persona, e i riscontri aiutano a migliorarlo. Se qualcosa non funziona, è calcolato in modo impreciso o hai un'idea — scrivi:</p>
+    <ul>
+      <li><strong>Telegram</strong> — domande, proposte, novità e nuove versioni: <a href="https://t.me/droneworkbenchneo">t.me/droneworkbenchneo</a></li>
+      <li><strong>GitHub Issues</strong> — per bug e osservazioni tecniche (per utenti avanzati): <a href="https://github.com/sinoptik1968/drone-workbench-neo/issues">github.com/sinoptik1968/drone-workbench-neo/issues</a> (funzionerà una volta reso pubblico il repository).</li>
+    </ul>
+    <p>Scrivi pure liberamente: più dettagli dai su cosa hai fatto e cosa è andato storto — e meglio ancora, allega un registro — più in fretta si potrà sistemare.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">11</span> Autore e sostegno</h2>
+    <p>Drone Workbench Neo è un programma gratuito. Lo fa una sola persona — per sé, e lo dona alla comunità.</p>
+    <p>Se il programma ti è stato utile e vuoi sostenere l'autore, puoi farlo tramite il link qui sotto.</p>
+    <div class="support">
+      Sostieni l'autore
+      <div class="amt"><a href="https://send.monobank.ua/jar/9KUmEyRJ3q" style="color:inherit">send.monobank.ua/jar/9KUmEyRJ3q</a></div>
+    </div>
+    <p class="thanks-ai">Un ringraziamento speciale all'intelligenza artificiale — per l'aiuto nella creazione di questo programma.</p>
+    <p class="kicker">Grazie per usare Neo.</p>
+    <p class="closing">Voli straordinari e sotto controllo.<br>Il comando è tuo.</p>
+  </section>
+
+</div>
+</body>
+</html>

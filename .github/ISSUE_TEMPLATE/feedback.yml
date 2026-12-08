@@ -1,0 +1,21 @@
+name: Отзыв / Feedback
+description: Что поправить, что не работает, чего не хватает / What to fix, what is broken, what is missing
+labels: [feedback]
+body:
+  - type: textarea
+    id: message
+    attributes:
+      label: Сообщение / Message
+      description: Опишите спокойно, что делали и что пошло не так. Лучше приложите лог. / Describe what you did and what went wrong. A log file helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версия / Version
+      description: Внизу слева в программе / Bottom-left in the app
+  - type: input
+    id: os
+    attributes:
+      label: Система / System
+      description: macOS или Windows / macOS or Windows

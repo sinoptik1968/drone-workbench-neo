@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Workbench Neo — Інструкція</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1b2330; --muted:#5b6880;
+    --line:#e5e9f2; --accent:#2e9f6b; --accent-ink:#156a45;
+    --code-bg:#eef2f8; --code-ink:#2a3a52;
+    --warn-bg:#fff6e6; --warn-line:#f0a500; --warn-ink:#7a5600;
+    --good-bg:#eafaf1; --good-line:#2e9f6b; --good-ink:#15603f;
+    --note-bg:#eef4ff; --note-line:#5a8fff; --note-ink:#24457f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; font-size:17px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px 80px}
+  .hero{
+    margin:0 -20px 32px; padding:56px 20px 40px;
+    background:
+      radial-gradient(1200px 400px at 80% -20%, rgba(46,159,107,.18), transparent 60%),
+      linear-gradient(160deg,#101826,#1b2a40 70%);
+    color:#fff; text-align:center;
+  }
+  .hero .badge{
+    display:inline-block; font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:#9be564; border:1px solid rgba(155,229,100,.4); border-radius:999px;
+    padding:5px 14px; margin-bottom:18px;
+  }
+  .hero h1{font-size:40px; line-height:1.15; margin:0 0 10px; font-weight:800}
+  .hero p{margin:0; color:#c8d4e6; font-size:19px}
+  .callout{border-radius:14px; padding:18px 20px; margin:26px 0; border:1px solid var(--line)}
+  .callout p{margin:.4em 0}
+  .callout strong{color:inherit}
+  .callout .title{font-weight:800; display:block; margin-bottom:6px}
+  .warn{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn-ink)}
+  .warn .title{color:#8a5a00}
+  .good{background:var(--good-bg); border-color:var(--good-line); color:var(--good-ink)}
+  .note{background:var(--note-bg); border-color:var(--note-line); color:var(--note-ink)}
+  .mini-note{font-size:15px; color:var(--muted); border-left:3px solid var(--line); padding:4px 0 4px 14px; margin:16px 0}
+  section{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:8px 26px 24px; margin:20px 0; box-shadow:0 1px 2px rgba(20,30,50,.03)}
+  h2{font-size:24px; margin:26px 0 6px; font-weight:800; display:flex; align-items:baseline; gap:12px}
+  h2 .n{color:var(--accent); font-size:18px; font-weight:800; min-width:1.4em}
+  h3{font-size:19px; margin:24px 0 4px; font-weight:700; color:var(--accent-ink)}
+  p,li{color:var(--ink)}
+  a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px}
+  ul,ol{padding-left:22px; margin:10px 0}
+  li{margin:6px 0}
+  code{background:var(--code-bg); color:var(--code-ink); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; padding:2px 6px; border-radius:6px; white-space:nowrap}
+  .tab{display:inline-flex; align-items:center; gap:8px; font-weight:700}
+  .tab::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--c); flex:0 0 auto}
+  .dot{display:inline-flex; align-items:center; gap:9px}
+  .dot::before{content:""; width:11px; height:11px; border-radius:3px; background:var(--c); flex:0 0 auto}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:16px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#f7f9fd; font-weight:700}
+  tr td:first-child{font-weight:700; white-space:nowrap; color:var(--accent-ink)}
+  .support{background:linear-gradient(160deg,#eafaf1,#f4f6fb); border:1px solid var(--good-line); border-radius:16px; padding:22px 24px; margin:24px 0; text-align:center}
+  .support .amt{font-size:18px; font-weight:800; color:var(--accent-ink); margin-top:8px}
+  .closing{text-align:center; margin:36px 0 0; font-size:22px; font-weight:800; color:var(--ink)}
+  .thanks-ai{text-align:center; color:var(--muted); margin:18px 0 0; font-style:italic}
+  .kicker{font-size:15px; color:var(--muted); text-align:center; margin-top:6px}
+  @media (max-width:560px){
+    .hero h1{font-size:30px} .hero p{font-size:17px} body{font-size:16px}
+    section{padding:6px 18px 18px} code{white-space:normal}
+  }
+  @media print{
+    body{background:#fff} .hero{background:#101826 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    section{box-shadow:none; break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">Betaflight · FPV</span>
+  <h1>Drone Workbench Neo</h1>
+  <p>Інструкція — налаштування дрона простими словами</p>
+</div>
+
+<div class="wrap">
+
+  <div class="callout warn">
+    <span class="title">⚠️ Важливо — прочитайте перед початком</span>
+    <p>Neo — це <strong>тонке налаштування поверх Betaflight</strong>, а не заміна йому. Програма допомагає налаштувати <strong>поведінку</strong> дрона: <strong>фільтри, PID і рейти</strong> — це її основа (плюс утримання висоти, failsafe і посадка).</p>
+    <p>Але спершу дрон має бути <strong>зібраний і налаштований у самому Betaflight</strong>: прошивка Betaflight, порти й UART (що куди припаяно), приймач, <strong>напрямок обертання моторів</strong>, режими на апаратурі, базовий failsafe. Усе це робиться в <strong>Betaflight Configurator</strong>, а не тут.</p>
+    <p>Neo підключається <strong>після</strong> цього — коли дрон зібраний і літає. Працює <strong>тільки з Betaflight</strong>: не з iNav і не з іншими прошивками.</p>
+    <p><strong>Betaflight — головний. Neo — тонке налаштування поверх нього.</strong></p>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span> Що це і для кого</h2>
+    <p><strong>Drone Workbench Neo</strong> — безкоштовна програма для налаштування FPV-дрона на прошивці <strong>Betaflight</strong>. Вона зроблена для початківців: не треба знати команди й параметри напам'ять. Ви відкриваєте лог польоту (blackbox) або підключаєте дрон по USB — і програма дивиться, що не так, і пояснює, що змінити й чому.</p>
+
+    <div class="callout good">
+      <span class="title">Головне — ви все вирішуєте самі</span>
+      <p>Програма нічого не записує в дрон без вашої згоди:</p>
+      <ul>
+        <li>кожну зміну заздалегідь показано як «було&nbsp;→&nbsp;стане»;</li>
+        <li>записується лише за вашою командою, кнопкою;</li>
+        <li>якщо щось пішло не так, будь-яку зміну можна відкотити кнопкою <strong>«Скасувати»</strong>.</li>
+      </ul>
+      <p>Доки ви не натиснули запис, у дроні нічого не змінюється.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> Встановлення (macOS)</h2>
+    <ol>
+      <li>Відкрийте завантажений образ і перетягніть <strong>Drone Workbench Neo</strong> у теку «Програми».</li>
+      <li>Перший запуск: macOS може сказати, що програма від «невідомого розробника». Для безкоштовної програми без платного підпису Apple це нормально. Клацніть на іконці правою кнопкою → <strong>Відкрити</strong> → у діалозі ще раз <strong>Відкрити</strong>. Далі вона запускається звичайним подвійним клацанням.</li>
+      <li>Якщо система все одно не пускає: відкрийте <strong>Системні параметри → Конфіденційність і безпека</strong>, прогорніть униз — там буде рядок про Drone Workbench Neo і кнопка <strong>«Відкрити все одно»</strong>.</li>
+    </ol>
+    <div class="mini-note">Для роботи інтернет не потрібен. Інтернет потрібен лише для необов'язкового режиму ШІ у «Командах» (розділ&nbsp;7) і для перевірки оновлень.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> Перший запуск і підключення дрона</h2>
+    <p>Налаштовувати дрон можна двома способами:</p>
+    <ul>
+      <li><strong>З логу польоту</strong> — ви відкриваєте файл blackbox, і програма розбирає політ. USB не потрібен.</li>
+      <li><strong>По USB</strong> — ви підключаєте дрон кабелем; тоді програма бачить поточні налаштування прямо з польотного контролера і може записати нові.</li>
+    </ul>
+    <p><strong>Підключення по USB:</strong></p>
+    <ol>
+      <li>Відкрийте вкладку <strong>«Дрон»</strong>.</li>
+      <li>Підключіть дрон до комп'ютера USB-кабелем (без пропелерів, якщо збираєтесь щось перевіряти з моторами).</li>
+      <li>Програма знайде дрон і покаже плату й версію прошивки.</li>
+      <li>Звідси ж можна <strong>завантажити лог польоту</strong> прямо з дрона.</li>
+    </ol>
+    <div class="callout note">
+      <span class="title">Про macOS</span>
+      <p>На цих Mac не можна користуватися режимом «msc» (дрон як флешка) — система зависає. SD-картку (якщо лог на картці) читайте через кардрідер.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> Як влаштовано вікно</h2>
+    <p>Ліворуч — список розділів (вкладок). Початківець за замовчуванням бачить лише три:</p>
+    <ul>
+      <li><span class="dot" style="--c:#ff9f1c"><strong>Майстер</strong></span> — покрокове проходження: веде за руку й сам відкриває потрібні розділи.</li>
+      <li><span class="dot" style="--c:#5aa9ff"><strong>Дрон</strong></span> — підключення й завантаження логу.</li>
+      <li><span class="dot" style="--c:#ffd27a"><strong>Політ</strong></span> — 3D-відтворення вашого польоту з логу.</li>
+    </ul>
+    <p>Щоб побачити всі розділи, увімкніть перемикач <strong>«Розширене налаштування»</strong> внизу списку. Тоді з'являються решта вкладок:</p>
+    <table>
+      <thead><tr><th>Розділ</th><th>Про що він</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tab" style="--c:#ff9f1c;color:#b36b00">Підсумок</span></td><td>Короткий підсумок: що не так із дроном і що програма пропонує змінити.</td></tr>
+        <tr><td><span class="tab" style="--c:#7cc8ff;color:#1f6fb0">Команди</span></td><td>Налаштування словами — текстом або голосом (розділ&nbsp;7).</td></tr>
+        <tr><td><span class="tab" style="--c:#3ef2c8;color:#0f8f73">Фільтри</span></td><td>Фільтри гіроскопа: прибрати тряску й перегрів моторів.</td></tr>
+        <tr><td><span class="tab" style="--c:#ff9f1c;color:#b36b00">PID</span></td><td>Головне налаштування керування (як дрон відповідає на стіки).</td></tr>
+        <tr><td><span class="tab" style="--c:#9be564;color:#3f8f1f">Автоматика</span></td><td>Утримання висоти, поведінка при втраті сигналу, круїз, посадка (розділ&nbsp;8).</td></tr>
+        <tr><td><span class="tab" style="--c:#ff7ac8;color:#c23f8f">Рейти</span></td><td>Швидкість і різкість відповіді на стіки (характер дрона).</td></tr>
+        <tr><td><span class="tab" style="--c:#ff5a5a;color:#cc2e2e">Запис на дрон</span></td><td>Зібрані зміни записуються в польотний контролер звідси.</td></tr>
+        <tr><td><span class="tab" style="--c:#b07cff;color:#6a3fc0">Стиль польоту</span></td><td>Готові набори під стиль: плавний, спокійний, агресивний тощо.</td></tr>
+        <tr><td><span class="tab" style="--c:#ff8c66;color:#c2502b">Blackbox</span></td><td>Що саме записувати в лог, щоб аналіз працював.</td></tr>
+      </tbody>
+    </table>
+    <div class="mini-note">Унизу є також <strong>«Легка графіка»</strong> — для слабкого ноутбука: прибирає розмиття й анімації, політ малюється простіше. На точність аналізу не впливає.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span> З чого почати початківцю</h2>
+    <ol>
+      <li><strong>Майстер</strong> — просто йдіть за кроками, він підкаже, що відкрити.</li>
+      <li>Запишіть лог польоту: політайте дроном в <strong>Acro</strong> з різкими рухами стіків (так найкраще видно відповідь), потім завантажте лог на вкладці <strong>«Дрон»</strong>.</li>
+      <li>Відкрийте лог — подивіться <strong>«Підсумок»</strong>: там коротко сказано, що покращити.</li>
+      <li>Зміни накопичуються й записуються на вкладці <strong>«Запис на дрон»</strong> — за вашою командою.</li>
+    </ol>
+    <div class="callout good">
+      <span class="title">Золоте правило</span>
+      <p>Змінюйте по одному, літайте, дивіться різницю. Не крутіть усі ручки одразу.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span> Чорна скринька (Blackbox)</h2>
+    <p>Аналіз настільки хороший, наскільки повний лог. На вкладці <strong>Blackbox</strong> програма показує, що пишеться зараз і чого бракує для різних перевірок. Наприклад:</p>
+    <ul>
+      <li>без <strong>акселерометра</strong> в лозі не виміряти силу удару при посадці;</li>
+      <li>без <strong>барометра</strong> не налаштувати утримання висоти;</li>
+      <li>якщо пам'ять blackbox заповнилась у повітрі, посадка не потрапить у лог. Перед важливим польотом <strong>очистіть пам'ять Blackbox</strong>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span> Команди (вкладка «Команди»)</h2>
+    <p>Це налаштування <strong>словами</strong> — текстом або голосом. У вкладки два режими.</p>
+
+    <h3>Без ШІ — розбір команд</h3>
+    <p>Без підключеного ШІ це <strong>не вільний чат</strong>, а розбір фіксованого набору команд. Програма розуміє обмежений, але корисний набір:</p>
+    <ul>
+      <li><strong>«зроби yaw плавнішим»</strong>, «зроби різкіше» — змінює м'якість/різкість по осі;</li>
+      <li><strong>«зменш рейт roll на 10%»</strong> — змінює рейти (max, center, expo) по осі;</li>
+      <li><strong>«підніми P»</strong>, «підніми D» — чіпає PID;</li>
+      <li><strong>«що далі?»</strong> — підкаже наступний крок;</li>
+      <li><strong>«скасуй»</strong> — скасовує останню зміну (те саме робить кнопка <strong>«Скасувати»</strong> на вкладці «Запис на дрон»).</li>
+    </ul>
+    <p>На кожну команду програма показує «було&nbsp;→&nbsp;стане», а записує зміну лише кнопкою нижче, за вашим рішенням.</p>
+    <p><strong>Голос:</strong></p>
+    <ul>
+      <li>на Mac — кнопка мікрофона в полі вводу або подвійне натискання клавіші <strong>Fn&nbsp;(🌐)</strong>, далі говоріть;</li>
+      <li>на Windows — <strong>Win&nbsp;+&nbsp;H</strong>, далі говоріть, текст з'являється в полі.</li>
+    </ul>
+
+    <h3>З ШІ — справжній чат</h3>
+    <p>Якщо підключити ШІ, вкладка стає <strong>справжнім чатом</strong>: можна писати як завгодно — питання, скарги на політ («трясе в поворотах», «тягне вправо»), прохання. ШІ пропонує <strong>по одній зміні за раз</strong>, а записуєте все одно ви. ШІ необов'язковий і потребує інтернету.</p>
+    <div class="mini-note">Звідки беруться значення: якщо дрон підключений по USB — з дрона; якщо відкритий лише лог — з логу (щоб записати, підключіть дрон); якщо немає ні того, ні іншого — підключіть дрон або відкрийте лог.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">8</span> Автоматика (вкладка «Автоматика»)</h2>
+    <p>Це розділ автоматичних помічників у польоті. <strong>Важливо розуміти: це не автопілот.</strong> Немає утримання курсу й повернення додому. Це набір функцій, які роблять політ безпечнішим і спокійнішим. Більшість працює лише на свіжій прошивці <strong>Betaflight 2025.12</strong> і новіше.</p>
+    <p>Розділ поділено на вкладки: <strong>Висота</strong>, <strong>Безпека</strong>, <strong>Круїз</strong>, <strong>Посадка</strong>.</p>
+
+    <h3>8.1 Висота — утримання висоти (ALTHOLD)</h3>
+    <p><strong>Що це.</strong> Режим <strong>ALTHOLD</strong>: дрон сам тримає висоту, доки стік газу в центрі. Він з'явився в Betaflight <strong>2025.12</strong> — у старіших прошивках його немає. Висоту дрон бере з <strong>барометра</strong> (або GPS); без барометра утримання висоти не працюватиме.</p>
+    <p><strong>Як записати замір зависання:</strong></p>
+    <ol>
+      <li>Увімкніть blackbox і барометр.</li>
+      <li>Режим ANGLE, ALTHOLD вимкнено. Підніміться на 2–3 метри.</li>
+      <li>Повисіть на місці 20–30 секунд, м'яко підправляючи висоту газом. Можна в два-три заходи.</li>
+      <li>Сядьте, завантажте лог і відкрийте вкладку «Висота».</li>
+    </ol>
+    <p>Точка зависання залежить від ваги й акумулятора: змінили камеру чи акумулятор — заміряйте ще раз.</p>
+    <p><strong>Що налаштовується і за що відповідає:</strong></p>
+    <ul>
+      <li><code>ap_hover_throttle</code> — газ, з якого ALTHOLD починає тримати висоту (опорна точка).</li>
+      <li><code>thr_mid</code> — де на стіку точка зависання (50 = центр).</li>
+      <li><code>thr_hover</code> — скільки газу в цій точці.</li>
+      <li>«мертва зона» навколо зависання, де стік нічого не змінює.</li>
+    </ul>
+    <p><strong>Компенсація просідання акумулятора</strong> (<code>vbat_sag_compensation</code>): у міру розряду польотний контролер сам додає газ моторам, і газ зависання лишається однаковим від повного до порожнього акумулятора. 0 — вимкнено, 100 — повна компенсація. Працює правильно лише якщо польотний контролер точно показує напругу — звірте з мультиметром.</p>
+    <p><strong>Як користуватися ALTHOLD:</strong></p>
+    <ol>
+      <li>У Betaflight Configurator, вкладка <strong>Modes</strong>, призначте ALTHOLD на вільний перемикач (AUX).</li>
+      <li>Не можна заармитися з уже ввімкненим ALTHOLD: спершу арм, потім перемикач.</li>
+      <li>Стік газу в центрі — тримає висоту. Вище центру — набирає, нижче — знижується.</li>
+      <li>Стік газу на нулі — теж тримає висоту (на нульовому газі Betaflight не змінює задану висоту). Можна відпустити газ і висіти.</li>
+      <li><strong>Виходьте тільки правильно:</strong> спершу поверніть стік газу в центр, потім вимкніть ALTHOLD. Якщо вимкнути ALTHOLD зі стіком газу на нулі — мотори падають на холостий хід і дрон починає падати.</li>
+    </ol>
+    <div class="callout warn">
+      <span class="title">Перший раз</span>
+      <p>Пробуйте низько (2–3&nbsp;м), над травою, палець на перемикачі. Барометр не любить вітер і обдув від пропелерів: коливання висоти близько метра — нормально. Відкритий барометр краще прикрити шматочком поролону.</p>
+    </div>
+
+    <h3>8.2 Безпека — що робить дрон при втраті сигналу (failsafe)</h3>
+    <p>Якщо сигнал з апаратури втрачено, дрон робить те, що задано у <strong>failsafe</strong>. Варіанти (<code>failsafe_procedure</code>):</p>
+    <ul>
+      <li><strong>DROP</strong> — за пару секунд мотори вимикаються, дрон падає.</li>
+      <li><strong>AUTO-LAND</strong> — дрон вирівнюється, тримає посадковий газ і повільно знижується; за <code>failsafe_landing_time</code> секунд мотори вимикаються.</li>
+      <li><strong>GPS-RESCUE</strong> — за наявності GPS дрон летить до точки зльоту й сідає. Без супутників сідає на місці.</li>
+    </ul>
+    <p>Програма читає ці налаштування <strong>прямо з підключеного дрона</strong> (у лозі їх немає) і пропонує безпечний варіант — зазвичай замінити падіння посадкою. Посадковий газ вона рахує з вашого заміру зависання.</p>
+    <div class="callout warn">
+      <span class="title">Перевірте failsafe на столі — обов'язково, без пропелерів!</span>
+      <ol>
+        <li>Зніміть пропелери. Дрон на столі, акумулятор підключений.</li>
+        <li>Заармтеся й підніміть газ трохи вище середини.</li>
+        <li>Вимкніть апаратуру.</li>
+        <li>DROP: мотори зупиняються за пару секунд. AUTO-LAND: мотори крутяться на посадковому газі й зупиняються за <code>failsafe_landing_time</code> секунд.</li>
+        <li>Увімкніть апаратуру назад і переконайтеся, що керування повертається.</li>
+      </ol>
+      <p>Так перевіряйте після кожної зміни failsafe.</p>
+    </div>
+
+    <h3>8.3 Круїз — рівний політ уперед на утриманні висоти</h3>
+    <p>Дрон сам тримає висоту й горизонт (ALTHOLD), а перемикач на апаратурі додає постійний нахил уперед — дрон рівно летить уперед на одній висоті, ви лише кермуєте по yaw. <strong>Курс сам не тримається</strong>: без компаса й GPS дрон повільно зносить і підштовхує вітром. Налаштовується на апаратурі (EdgeTX) через мікс каналу pitch — показано покроково в самому розділі.</p>
+    <div class="callout note">
+      <p>Це все одно <strong>не автопілот</strong>: немає утримання курсу й повернення додому. Якщо апаратуру втрачено, спрацює failsafe — тож спершу задайте посадку замість падіння на вкладці «Безпека».</p>
+    </div>
+
+    <h3>8.4 Посадка — Air Mode, EZ Landing, дизарм при ударі</h3>
+    <ul>
+      <li><strong>Air Mode</strong> — на нульовому газі дрон лишається керованим (мотори можуть підкручуватися, щоб тримати рівень).</li>
+      <li><strong>EZ Landing</strong> (з Betaflight 4.5) — біля землі не дає моторам підкидати дрон: коли стіки в центрі, вони додають не більше заданої межі.</li>
+      <li><strong>Дизарм при ударі</strong> (<code>landing_disarm_threshold</code>) — вимикає мотори при ударі об землю, але лише коли газ на нулі й стіки в центрі (або в ALTHOLD). За замовчуванням вимкнено (<strong>0</strong>). Щоб підібрати безпечний поріг, потрібен лог, де ви скидаєте газ у нуль у повітрі — інакше дрон міг би дизармитися в польоті.</li>
+      <li><code>small_angle</code> — найбільший нахил, за якого дрон ще заармиться. 180 — у будь-якому положенні (зручно для арму з кидка, але заармиться й догори дриґом).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">9</span> Якщо щось не так</h2>
+    <ul>
+      <li><strong>Дрон не підключається по USB:</strong> перевірте кабель (деякі лише для заряджання, без даних), спробуйте інший порт; на macOS не користуйтесь режимом «msc».</li>
+      <li><strong>Немає утримання висоти:</strong> потрібна прошивка Betaflight 2025.12+ і барометр на платі.</li>
+      <li><strong>Посадка не потрапила в лог:</strong> переповнилась пам'ять blackbox — очистіть її перед польотом.</li>
+      <li><strong>Аналіз PID неточний:</strong> лог записаний в ANGLE/HORIZON. Потрібен політ в <strong>Acro</strong> з різкими рухами стіків.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span> Знайшли помилку чи є питання?</h2>
+    <p>Програму робить одна людина, і зворотний зв'язок допомагає її покращувати. Якщо щось не працює, рахується неточно або є ідея — пишіть:</p>
+    <ul>
+      <li><strong>Telegram</strong> — питання, пропозиції, новини й нові версії: <a href="https://t.me/droneworkbenchneo">t.me/droneworkbenchneo</a></li>
+      <li><strong>GitHub Issues</strong> — для багів і технічних зауважень (для досвідчених): <a href="https://github.com/sinoptik1968/drone-workbench-neo/issues">github.com/sinoptik1968/drone-workbench-neo/issues</a> (запрацює, коли репозиторій зроблять публічним).</li>
+    </ul>
+    <p>Пишіть вільно: що докладніше про те, що робили й що пішло не так — а краще прикладіть лог — то швидше це виправити.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">11</span> Автор і підтримка</h2>
+    <p>Drone Workbench Neo — безкоштовна програма. Її робить одна людина — для себе, і віддає спільноті.</p>
+    <p>Якщо програма вам допомогла й хочете підтримати автора, це можна зробити за посиланням нижче.</p>
+    <div class="support">
+      Підтримати автора
+      <div class="amt"><a href="https://send.monobank.ua/jar/9KUmEyRJ3q" style="color:inherit">send.monobank.ua/jar/9KUmEyRJ3q</a></div>
+    </div>
+    <p class="thanks-ai">Окрема подяка штучному інтелекту — за допомогу у створенні цієї програми.</p>
+    <p class="kicker">Дякуємо, що користуєтесь Neo.</p>
+    <p class="closing">Дивовижних і контрольованих вам польотів.<br>Ви — головний.</p>
+  </section>
+
+</div>
+</body>
+</html>
