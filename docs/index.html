@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drone Workbench Neo — огляд програми</title>
+<meta name="claude:search" content="Showcase page for Drone Workbench Neo, a free open-source Betaflight blackbox analyzer for Mac and Windows. Scrolling screenshots in Ukrainian show the step-by-step tuning wizard that reads a blackbox log and gives plain-language advice with exact CLI commands, a 3D flight replay, filter and motor checks. Has download, source code and Telegram buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --panel:#12151c;
+    --panel-2:#171b24;
+    --line:#242a36;
+    --text:#e8ecf3;
+    --muted:#9aa3b2;
+    --amber:#ff9d2e;
+    --amber-soft:#f5a623;
+    --green:#36d399;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Manrope',system-ui,-apple-system,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(1200px 500px at 50% -200px, rgba(255,157,46,.10), transparent 70%),
+      linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+    background-size:auto, 44px 44px, 44px 44px;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .mono{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase}
+
+  /* HERO */
+  header.hero{padding:72px 0 40px;text-align:center}
+  .brand{font-family:var(--mono);font-weight:700;letter-spacing:.22em;font-size:14px;color:var(--muted)}
+  .brand b{color:var(--text)}
+  .brand .neo{color:var(--amber)}
+  h1{font-size:clamp(30px,5.4vw,52px);line-height:1.08;font-weight:800;margin:20px 0 14px;letter-spacing:-.01em}
+  h1 .hl{color:var(--amber)}
+  .lead{font-size:clamp(16px,2.3vw,20px);color:var(--muted);max-width:620px;margin:0 auto 28px}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+  .badge{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}
+  .badge.on{color:var(--green);border-color:rgba(54,211,153,.35)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;
+    padding:13px 22px;border-radius:12px;border:1px solid transparent;transition:.15s}
+  .btn.primary{background:var(--amber);color:#1a1205;box-shadow:0 8px 30px rgba(255,157,46,.28)}
+  .btn.primary:hover{background:#ffad50}
+  .btn.ghost{background:var(--panel);color:var(--text);border-color:var(--line)}
+  .btn.ghost:hover{border-color:#39404f;background:var(--panel-2)}
+
+  /* FEATURES */
+  section.feat{padding:34px 0}
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+  .feat.rev .feat-grid{direction:rtl}
+  .feat.rev .feat-grid>*{direction:ltr}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;
+    box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .shot img{display:block;width:100%;height:auto}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+  .feat h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 12px;letter-spacing:-.01em}
+  .feat p{color:var(--muted);font-size:16px;margin:0 0 14px}
+  .cmd{font-family:var(--mono);font-size:13px;color:var(--amber-soft);background:#0a0c10;border:1px solid var(--line);
+    border-radius:8px;padding:10px 12px;display:inline-block}
+  .tag-conf{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--green);margin-top:12px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+  /* STRIP */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:30px;
+    background:linear-gradient(180deg,var(--panel),transparent)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 20px;text-align:center}
+  .stat .n{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--amber)}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+
+  /* FINAL CTA */
+  section.final{padding:64px 0 28px;text-align:center}
+  section.final h2{font-size:clamp(24px,4vw,38px);font-weight:800;margin:0 0 14px}
+  section.final p{color:var(--muted);max-width:560px;margin:0 auto 26px;font-size:17px}
+  .note{color:var(--muted);font-size:13px;margin-top:22px}
+  .note a{color:var(--amber-soft)}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
+  footer .mono{font-size:11px}
+
+  .langswitch{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:6px;
+    background:rgba(18,21,28,.8);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .langswitch a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-decoration:none;
+    color:var(--muted);padding:5px 11px;border-radius:999px}
+  .langswitch a.active{background:var(--amber);color:#1a1205;font-weight:700}
+
+  @media (max-width:760px){
+    .feat-grid{grid-template-columns:1fr;gap:20px}
+    .feat.rev .feat-grid{direction:ltr}
+    .strip .wrap{grid-template-columns:1fr 1fr;gap:24px}
+    header.hero{padding:52px 0 26px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="langswitch"><a class="active" href="index.html">UA</a><a href="en.html">EN</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">DRONE <b>WORKBENCH</b> <span class="neo">NEO</span></div>
+    <h1>Читає блекбокс і <span class="hl">простою мовою</span> каже, що підкрутити</h1>
+    <p class="lead">Безкоштовна програма з відкритим кодом для аналізу польотів Betaflight. Для Mac і Windows. Зроблена пілотом — для пілотів.</p>
+    <div class="badges">
+      <span class="badge on">● Безкоштовно</span>
+      <span class="badge">Відкритий код · MIT</span>
+      <span class="badge">Mac &amp; Windows</span>
+      <span class="badge">Працює офлайн</span>
+      <span class="badge">11 мов</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/sinoptik1968/drone-workbench-neo/releases/latest">⬇ Завантажити</a>
+      <a class="btn ghost" href="https://github.com/sinoptik1968/drone-workbench-neo">Код на GitHub</a>
+      <a class="btn ghost" href="https://t.me/droneworkbenchneo">Telegram</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO FEATURE: Тряска -->
+<section class="feat">
+  <div class="wrap feat-grid">
+    <div class="shot"><img src="img/01-tryaska.jpg" alt="Крок «Тряска»: програма знаходить тряску по осі Pitch і дає точну команду"></div>
+    <div>
+      <div class="kicker">Головне</div>
+      <h2>Не графіки, а готова порада</h2>
+      <p>Програма сама знаходить проблему, пояснює її людською мовою й одразу дає <b>точну команду</b> для Betaflight. Копіюєш — і налаштовуєш.</p>
+      <div class="cmd">set simplified_pitch_d_gain = 85<br>simplified_tuning apply</div>
+      <div class="tag-conf"><span class="dot"></span> Впевненість висока — видно, наскільки даним можна вірити</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Політ 3D -->
+<section class="feat rev">
+  <div class="wrap feat-grid">
+    <div class="shot"><img src="img/02-polit.jpg" alt="Вкладка «Політ»: 3D-повтор польоту зі стіками, моторами й батареєю"></div>
+    <div>
+      <div class="kicker">Політ як на долоні</div>
+      <h2>3D-повтор твого польоту</h2>
+      <p>Бачиш дрон у повітрі, стіки, оберти моторів, напругу й струм — усе синхронно з логом. А поряд — розбір «пропвошу»: де саме дрон трусило після скидання газу.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Мої дрони -->
+<section class="feat">
+  <div class="wrap feat-grid">
+    <div class="shot"><img src="img/03-drony.jpg" alt="Крок «Звідки взяти політ»: список дронів із картки з останніми польотами"></div>
+    <div>
+      <div class="kicker">Нічого шукати вручну</div>
+      <h2>Встав карту — решту зробить програма</h2>
+      <p>Вона сама забере нові польоти з картки, розкладе по дронах і відкриє останній. Кожен лог запам'ятовується — видно історію налаштування.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Фільтри -->
+<section class="feat rev">
+  <div class="wrap feat-grid">
+    <div class="shot"><img src="img/04-filtry.jpg" alt="Крок «Фільтри»: перевірка RPM-фільтра й температури моторів"></div>
+    <div>
+      <div class="kicker">Фільтри та мотори</div>
+      <h2>Перевірить те, що зазвичай лякає новачка</h2>
+      <p>RPM-фільтр, гармоніки, нагрів моторів — програма сама скаже, що в нормі, а що варто поправити. Без зайвої теорії.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Тонке налаштування -->
+<section class="feat">
+  <div class="wrap feat-grid">
+    <div class="shot"><img src="img/05-tonke.jpg" alt="Крок «Тонке налаштування»: порада про anti-gravity з точною командою"></div>
+    <div>
+      <div class="kicker">Тонке налаштування</div>
+      <h2>Крок за кроком, до дрібниць</h2>
+      <p>Різкий тротл, провали газу, anti-gravity — на кожну дрібницю є пояснення й команда. Можна записати крок прямо в дрон із програми.</p>
+      <div class="cmd">set anti_gravity_gain = 100</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Переліт -->
+<section class="feat rev">
+  <div class="wrap feat-grid">
+    <div class="shot"><img src="img/06-perelit.jpg" alt="Крок «Переліт»: інструкція, як злітати, щоб оцінити відгук"></div>
+    <div>
+      <div class="kicker">Навіть як літати</div>
+      <h2>Підкаже, який політ зробити</h2>
+      <p>Щоб оцінити відгук по крену й тангажу, програма просить конкретний політ — і пояснює, як саме злітати. Далі сама все порахує.</p>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="stat"><div class="n">11</div><div class="l">мов інтерфейсу</div></div>
+    <div class="stat"><div class="n">0 ₴</div><div class="l">повністю безкоштовно</div></div>
+    <div class="stat"><div class="n">Mac·Win</div><div class="l">дві платформи</div></div>
+    <div class="stat"><div class="n">Офлайн</div><div class="l">нічого не вивантажує</div></div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Спробуй на своєму логу</h2>
+    <p>Завантаж, відкрий будь-який свій блекбокс — і подивись, що програма скаже про твій дрон. Буду радий вашому досвіду й порадам.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/sinoptik1968/drone-workbench-neo/releases/latest">⬇ Завантажити для Mac / Windows</a>
+      <a class="btn ghost" href="https://github.com/sinoptik1968/drone-workbench-neo">Відкритий код</a>
+    </div>
+    <div class="note">Код відкритий — будь-хто може переглянути, що всередині: <a href="https://github.com/sinoptik1968/drone-workbench-neo">github.com/sinoptik1968/drone-workbench-neo</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mono">DRONE WORKBENCH NEO</div>
+    <div style="margin-top:8px">Безкоштовно · відкритий код (MIT) · зроблено пілотом</div>
+  </div>
+</footer>
+
+</body>
+</html>
