@@ -42,7 +42,7 @@ type Section = keyof typeof SECTIONS
  * Neo, for beginners: with «advanced tuning» off the menu is only the walk-through, the drone and the flight
  * replay; every other page is one switch away (and still opens from links inside «Мастер»).
  */
-const BEGINNER: Section[] = ['guide', 'drone', 'flight']
+const BEGINNER: Section[] = ['drone', 'guide', 'flight']
 
 /**
  * Carving S-turns that never stop: the yaw rate swings left and right as a sum of slow sines with unrelated
@@ -103,7 +103,7 @@ class PageGuard extends Component<{ resetKey: unknown; title: string; hint: stri
 
 function Shell() {
   const { t, lang, setLang } = useI18n()
-  const [section, setSection] = useState<Section>('guide')
+  const [section, setSection] = useState<Section>('drone')
   /** A flight style's rates handed to the Rates editor («fine-tune in Rates»). */
   const [ratesStart, setRatesStart] = useState<RatesStart | null>(null)
   // The hand-over is used once: back on Rates later, the editor starts from the drone again.
