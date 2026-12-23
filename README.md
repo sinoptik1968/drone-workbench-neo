@@ -8,6 +8,14 @@
 
 Логи и настройки остаются на вашем компьютере — программа никуда их не отправляет.
 
+## Что нового
+
+**23.12.2026, версия 0.39.3**
+
+- **Windows:** исправлено подключение дрона. Раньше программа писала «Порт занят другой программой», хотя всё было закрыто. Если у вас 0.39.0, обновитесь.
+- Программа открывается сразу на вкладке «Дрон»: сначала подключаем дрон, потом «Мастер».
+- Новый неоновый дрон в боковой панели и новый значок.
+
 ## Установка
 
 **Mac.** Скачайте `…-universal-mac.zip`, распакуйте, перетащите «Drone Workbench Neo» в «Программы». Программа не подписана сертификатом Apple, поэтому при первом запуске macOS её не откроет. Тогда: «Системные настройки» → «Конфиденциальность и безопасность» → внизу «Всё равно открыть». Это нужно один раз.
@@ -34,6 +42,11 @@
 
 > **Тільки для хобі та спорту.**
 
+**Що нового (0.39.3, 23.12.2026):**
+- **Windows:** виправлено підключення дрона. Раніше програма писала «Порт зайнятий іншою програмою», хоча все було закрито. Якщо у вас 0.39.0, оновіться.
+- Програма відкривається одразу на вкладці «Дрон».
+- Новий неоновий дрон у бічній панелі та новий значок.
+
 **Mac:** перший запуск — «Системні параметри» → «Приватність і безпека» → «Все одно відкрити». **Windows:** «Докладніше» → «Виконати в будь-якому разі».
 
 Написати розробнику — кнопка в програмі або **[тут](../../issues/new?template=feedback.yml)**. Підтримати — **[банка Монобанку](https://send.monobank.ua/jar/9KUmEyRJ3q)**.
@@ -45,6 +58,11 @@ A free Betaflight FPV tuning app: reads blackbox logs, shows shake, noise, overs
 **[⬇ Download](../../releases/latest)** — Mac and Windows. Logs never leave your computer.
 
 > **For hobby and sport use only.**
+
+**What's new (0.39.3, 23 Dec 2026):**
+- **Windows:** connecting the drone is fixed. The app used to say the port was used by another program even when everything was closed. If you have 0.39.0, please update.
+- The app now opens on the Drone tab.
+- A new neon drone in the sidebar and a new icon.
 
 **Mac:** first launch — System Settings → Privacy & Security → “Open Anyway”. **Windows:** “More info” → “Run anyway”.
 
