@@ -7,9 +7,7 @@ const card = require('./card.cjs')
 const ai = require('./ai.cjs')
 const update = require('./update.cjs')
 const docs = require('./docs.cjs')
-
-// USB vendors of flight-controller virtual COM ports (STM32, AT32, CP210x, CH34x, FTDI).
-const FC_VENDORS = new Set(['0483', '2e3c', '10c4', '1a86', '0403'])
+const { FC_VENDORS, serialAllowed } = require('./serial-vendor.cjs')
 
 const vendorHex = (p) => Number(p.vendorId ?? 0).toString(16).padStart(4, '0')
 // macOS can list a board twice: callout (cu.*) and dial-in (tty.*). Only cu.* opens without waiting for carrier.
@@ -150,9 +148,8 @@ app.whenReady().then(() => {
   // Serial access is the app's purpose; everything else stays denied.
   ses.setPermissionCheckHandler((_wc, permission) => permission === 'serial' || permission === 'clipboard-sanitized-write')
   ses.setDevicePermissionHandler((details) => {
-    // The chooser gets camelCase ports, but this handler gets the raw device record (vendor_id).
-    const vid = details.device?.vendor_id ?? details.device?.vendorId ?? 0
-    const ok = details.deviceType === 'serial' && FC_VENDORS.has(Number(vid).toString(16).padStart(4, '0'))
+    // The chooser gets camelCase ports, but this handler gets the raw device record, different on each system.
+    const ok = serialAllowed(details)
     if (!ok) logLine(`permission denied: ${details.deviceType} ${JSON.stringify(details.device)}`)
     return ok
   })

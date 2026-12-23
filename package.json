@@ -2,7 +2,7 @@
   "name": "drone-workbench-neo",
   "productName": "Drone Workbench Neo",
   "private": true,
-  "version": "0.39.0",
+  "version": "0.39.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
