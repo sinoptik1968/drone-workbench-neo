@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(here)
 pkg = json.load(open(os.path.join(root, 'package.json')))
-version = pkg['version']
+version = pkg['version'].split('-')[0]  # a trial's «-test.1» would not fit
 # Programs built from other branches carry a name tag on top (CHECK, NEXT) in their own colour.
 label, label_rgb = pkg.get('iconLabel'), tuple(pkg.get('iconLabelColor', [62, 242, 200]))
 out = os.path.join(root, 'build-icons')

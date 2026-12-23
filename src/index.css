@@ -161,20 +161,12 @@ table.diff th { color: var(--muted); font-weight: 500; font-size: 10px; text-tra
 .soon { padding: 40px 24px; text-align: center; color: var(--muted); }
 .soon b { display: block; font-size: 18px; color: var(--text); margin-bottom: 8px; }
 
-/* 3D drone */
-.scene { height: 120px; perspective: 520px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
-.quad { position: relative; width: 80px; height: 80px; transform-style: preserve-3d; transform: rotateX(62deg); }
-.arm { position: absolute; left: 50%; top: 50%; width: 108px; height: 6px; margin: -3px 0 0 -54px; border-radius: 3px; background: linear-gradient(90deg, #2a3a48, #5b7488, #2a3a48); }
-.arm.a { transform: rotate(45deg); } .arm.b { transform: rotate(-45deg); }
-.body { position: absolute; left: 50%; top: 50%; width: 32px; height: 42px; margin: -21px 0 0 -16px; border-radius: 8px; background: #1b2733; border: 1px solid rgba(var(--accent-rgb), .6); box-shadow: 0 0 14px rgba(var(--accent-rgb), .5); transform: translateZ(8px); }
-.body::after { content: ''; position: absolute; left: 50%; top: 4px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-.rotor { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; transform: translateZ(10px); opacity: .85;
-  background: radial-gradient(circle, rgba(255, 255, 255, .9) 0 3px, transparent 4px), conic-gradient(rgba(var(--accent-rgb), .55), transparent 25%, rgba(var(--accent-rgb), .55) 50%, transparent 75%); animation: prop .25s linear infinite; }
-.rotor.r1 { left: 3%; top: 3%; } .rotor.r2 { left: 97%; top: 3%; animation-direction: reverse; } .rotor.r3 { left: 3%; top: 97%; animation-direction: reverse; } .rotor.r4 { left: 97%; top: 97%; }
-@keyframes prop { to { transform: translateZ(10px) rotate(360deg); } }
+/* The neon quad (components/NeonDrone.tsx) */
+.neon-drone { display: block; width: 100%; height: 190px; margin: -6px 0 4px; }
+@media (max-height: 760px) { .neon-drone { height: 126px; margin: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .quad, .rotor, .view { animation: none; }
+  .view { animation: none; }
   .glass { transition: none; }
   .stat:hover, .btn:hover, .btn:active, .style-tile:hover { transform: none; }
   .nav-item, .nav-item i, .chip, .garage-drone, .kv, .bb-field, .help, .drop { transition: none !important; transform: none !important; }
@@ -183,7 +175,7 @@ table.diff th { color: var(--muted); font-weight: 500; font-size: 10px; text-tra
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; }
   nav.side { flex-direction: row; overflow-x: auto; padding: 10px 16px; align-items: center; }
-  .brand, .drone-card, .scene { display: none; }
+  .brand, .drone-card, .neon-drone { display: none; }
   .lang { margin: 0 0 0 auto; }
   main { padding: 16px; }
   .stats, .stats.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -392,7 +384,7 @@ nav.side .author { margin-top: 6px; text-align: center; font-size: 11px; color: 
 .lite .glass, .lite .glass:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset; }
 .lite .glare { display: none; }
 .lite *, .lite *::before, .lite *::after { transition: none !important; }
-.lite .rotor, .lite .view, .lite .mic.on { animation: none; }
+.lite .view, .lite .mic.on { animation: none; }
 .lite :is(.stat, .btn, .nav-item, .chip, .garage-drone, .kv, .bb-field, .help, .style-tile, .drop):is(:hover, :active, :focus),
 .lite .nav-item:hover i { transform: none !important; }
 

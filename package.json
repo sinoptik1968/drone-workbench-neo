@@ -2,7 +2,7 @@
   "name": "drone-workbench-neo",
   "productName": "Drone Workbench Neo",
   "private": true,
-  "version": "0.39.2",
+  "version": "0.39.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -93,8 +93,6 @@
     }
   },
   "updateRepo": "sinoptik1968/drone-workbench-neo",
-  "iconLabel": "NEO",
-  "iconLabelColor": [190, 150, 255],
   "updateTag": "neo-v",
   "links": {
     "feedbackRepo": "sinoptik1968/drone-workbench-neo",

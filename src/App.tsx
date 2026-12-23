@@ -1,8 +1,9 @@
+import { NeonDrone } from './components/NeonDrone'
 import { Notice } from './components/Notice'
 import { Support } from './components/Support'
 import { UpdateButton } from './components/UpdateButton'
 import { CardWatcher } from './components/CardWatcher'
-import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Component, useEffect, useState, type ReactNode } from 'react'
 import type { FlightLog } from './core/blackbox'
 import { DroneProvider, useDrone } from './drone'
 import { Drone, type DownloadedLog } from './pages/Drone'
@@ -43,38 +44,6 @@ type Section = keyof typeof SECTIONS
  * replay; every other page is one switch away (and still opens from links inside «Мастер»).
  */
 const BEGINNER: Section[] = ['drone', 'guide', 'flight']
-
-/**
- * Carving S-turns that never stop: the yaw rate swings left and right as a sum of slow sines with unrelated
- * periods, the quad banks into each turn and its nose bobs, so no two seconds look the same.
- */
-function Drone3D() {
-  const quad = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frame = 0, yaw = 0, last = performance.now()
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000), t = now / 1000
-      last = now
-      const rate = 95 * Math.sin(t * 0.42) + 45 * Math.sin(t * 0.17 + 1.3) + 20
-      yaw += rate * dt
-      const roll = rate * 0.32 + 6 * Math.sin(t * 1.1)
-      const pitch = 14 * Math.sin(t * 0.63 + 0.5) + 6 * Math.sin(t * 1.37)
-      if (quad.current) quad.current.style.transform = `rotateX(62deg) rotateZ(${yaw % 360}deg) rotateY(${roll}deg) rotateX(${pitch}deg)`
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [])
-  return (
-    <div className="scene" aria-hidden="true">
-      <div className="quad" ref={quad}>
-        <div className="arm a" /><div className="arm b" /><div className="body" />
-        <div className="rotor r1" /><div className="rotor r2" /><div className="rotor r3" /><div className="rotor r4" />
-      </div>
-    </div>
-  )
-}
 
 /**
  * A page that throws shows what happened instead of an empty window, and the rest of the app keeps working.
@@ -150,7 +119,7 @@ function Shell() {
     <div className="app">
       <nav className="side">
         <div className="brand" title={`${t('app.version')} ${__APP_VERSION__}`}>DRONE <b>WORKBENCH</b> <span className="brand-next brand-neo">NEO</span></div>
-        <Drone3D />
+        <NeonDrone lite={lite} />
         <div className="drone-card">
           {fc ? (<><b>{fc.boardName}</b>BF {fc.firmware} · <span style={{ color: '#3ef2c8' }}>● USB</span></>)
             : log ? (<><b>{board || 'Betaflight'}</b>{String(log.sysConfig.firmwareVersion ?? '')} · {t('drone.fromLog')}</>) : t('drone.none')}
